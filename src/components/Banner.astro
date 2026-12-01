@@ -31,6 +31,13 @@ const features = [
     style="background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.35) 100%);">
   </div>
 
+  <!-- Nieve (solo en temporada navideña). Va detrás del contenido (z-10) y no recibe clics. -->
+  <canvas
+    id="hero-snow"
+    class="navidad-only pointer-events-none absolute inset-0 w-full h-full"
+    aria-hidden="true"
+  ></canvas>
+
   <!-- Floating particles -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden">
     <div class="particle particle-1"></div>
@@ -49,17 +56,30 @@ const features = [
         Facturación electrónica en Ecuador
       </div>
 
-      <!-- Headline -->
-      <h1 class="reveal reveal-up reveal-delay-1 font-extrabold text-white text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6">
+      <!-- Headline (fuera de temporada) -->
+      <h1 class="navidad-hide reveal reveal-up reveal-delay-1 font-extrabold text-white text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6">
         Factura, cobra y<br/>
         <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-200 to-sky-300 animate-gradient">
           controla tu negocio
         </span>
       </h1>
 
-      <!-- Subtext -->
-      <p class="reveal reveal-up reveal-delay-2 text-sky-200/80 text-lg lg:text-xl max-w-xl mx-auto mb-10 leading-relaxed">
+      <!-- Headline (temporada navideña) -->
+      <h1 class="navidad-only reveal reveal-up reveal-delay-1 font-extrabold text-white text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
+        Esta Navidad vende más…<br/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 animate-gradient">
+          y sabe cuánto ganaste
+        </span>
+      </h1>
+
+      <!-- Subtext (fuera de temporada) -->
+      <p class="navidad-hide reveal reveal-up reveal-delay-2 text-sky-200/80 text-lg lg:text-xl max-w-xl mx-auto mb-10 leading-relaxed">
         Emite tus comprobantes electrónicos autorizados por el SRI y lleva al día lo que te deben, lo que debes y el dinero en caja.
+      </p>
+
+      <!-- Subtext (temporada navideña) -->
+      <p class="navidad-only reveal reveal-up reveal-delay-2 text-sky-200/80 text-lg lg:text-xl max-w-xl mx-auto mb-10 leading-relaxed">
+        Factura tus ventas de temporada, paga el décimo tercero a tiempo y cierra el año con tus cuentas claras.
       </p>
 
       <!-- CTAs -->
@@ -68,7 +88,7 @@ const features = [
           href="https://app.facec.ec/register"
           aria-label="Crear cuenta de prueba gratis en FACEC"
           target="_blank"
-          class="inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 hover:bg-sky-300 text-sky-950 font-bold px-10 py-4 text-lg shadow-lg shadow-sky-500/30 btn-hover transition-all"
+          class="btn-shimmer inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 hover:bg-sky-300 text-sky-950 font-bold px-10 py-4 text-lg shadow-lg shadow-sky-500/30 btn-hover transition-all"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
           Prueba gratis 1 mes
@@ -98,7 +118,7 @@ const features = [
 
       <!-- Trust -->
       <div class="reveal reveal-up reveal-delay-5 flex flex-wrap justify-center gap-6 text-sm text-sky-300/70 font-medium">
-        <span class="flex items-center gap-1.5"><span class="text-emerald-400">✅</span> Autorizado por el SRI</span>
+        <span class="flex items-center gap-1.5"><span class="text-emerald-400">✅</span> Registrado en el catastro de proveedores del SRI</span>
         <span class="flex items-center gap-1.5"><span class="text-sky-300">🔒</span> 100% seguro</span>
         <span class="flex items-center gap-1.5"><span class="text-cyan-300">🚀</span> Sin instalaciones</span>
       </div>
@@ -112,6 +132,11 @@ const features = [
     dark:[background:linear-gradient(to_bottom,transparent,#071527)]">
   </div>
 </section>
+
+<script>
+  import { initSnow } from "../scripts/snow.js";
+  initSnow(document.getElementById("hero-snow"));
+</script>
 
 <style>
   @keyframes gradient-shift {

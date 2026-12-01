@@ -1,10 +1,15 @@
 ---
+// Formato ecuatoriano con punto de miles (1.200, 400.000).
+// No usamos toLocaleString("es-EC") porque no agrupa números de 4 cifras (devuelve "1200").
+const formatNumber = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
 const stats = [
   {
     icon: "👥",
     label: "Clientes activos",
-    value: 1204,
-    suffix: "+",
+    value: 1200,
+    prefix: "+",
+    suffix: "",
     accent: "from-sky-500 to-cyan-400",
     iconBg: "bg-sky-100 dark:bg-sky-500/10",
     textLight: "text-sky-700",
@@ -12,9 +17,10 @@ const stats = [
   },
   {
     icon: "🧾",
-    label: "Facturas emitidas",
-    value: 350918,
-    suffix: "+",
+    label: "Comprobantes emitidos",
+    value: 400000,
+    prefix: "+",
+    suffix: "",
     accent: "from-cyan-500 to-teal-400",
     iconBg: "bg-cyan-100 dark:bg-cyan-500/10",
     textLight: "text-cyan-700",
@@ -24,6 +30,7 @@ const stats = [
     icon: "☁️",
     label: "En la nube y fácil de usar",
     value: 100,
+    prefix: "",
     suffix: "%",
     accent: "from-indigo-500 to-sky-400",
     iconBg: "bg-indigo-100 dark:bg-indigo-500/10",
@@ -79,13 +86,14 @@ const stats = [
             {item.icon}
           </div>
 
-          <!-- Counter -->
+          <!-- Counter: el valor final va en el HTML; la animación es solo una mejora -->
           <div class="flex items-end justify-center gap-1 mb-2">
+            {item.prefix && <span class="text-3xl font-extrabold text-sky-300 mb-1">{item.prefix}</span>}
             <span
-              class="text-5xl font-extrabold text-white counter"
+              class="text-5xl font-extrabold text-white counter tabular-nums"
               data-target={item.value}
-            >0</span>
-            <span class="text-3xl font-extrabold text-sky-300 mb-1">{item.suffix}</span>
+            >{formatNumber(item.value)}</span>
+            {item.suffix && <span class="text-3xl font-extrabold text-sky-300 mb-1">{item.suffix}</span>}
           </div>
 
           <!-- Label -->
@@ -97,51 +105,38 @@ const stats = [
   </div>
 </section>
 
-<script is:inline>
-  const statsSection = document.querySelector(".counter")?.closest("section");
-  if (statsSection) {
-    let started = false;
+<script>
+  // Mejora progresiva: si JS no corre, se ven los valores finales escritos en el HTML.
+  const formatNumber = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const counters = document.querySelectorAll<HTMLElement>(".counter");
+  const statsSection = counters[0]?.closest("section");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (statsSection && !reducedMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !started) {
-            started = true;
-            startCounters();
-            observer.unobserve(entry.target);
-          }
-        });
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        counters.forEach(animate);
       },
-      { threshold: 0.2 }
+      { threshold: 0.3 }
     );
     observer.observe(statsSection);
   }
 
-  function startCounters() {
-    const counters = document.querySelectorAll(".counter");
-    counters.forEach((counter) => {
-      const target = parseFloat(counter.getAttribute("data-target"));
-      let count = 0;
-      const isDecimal = target % 1 !== 0;
-      const duration = 1500;
-      const frameRate = 60;
-      const steps = Math.round(duration / (1000 / frameRate));
-      const increment = target / steps;
+  function animate(counter: HTMLElement) {
+    const target = Number(counter.dataset.target);
+    if (!Number.isFinite(target)) return;
+    const duration = 1500;
+    let start = 0;
 
-      const update = () => {
-        count += increment;
-        if (count >= target) {
-          counter.innerText = target.toLocaleString("es-EC", {
-            maximumFractionDigits: isDecimal ? 1 : 0,
-          });
-          return;
-        }
-        counter.innerText = Math.floor(count).toLocaleString("es-EC", {
-          maximumFractionDigits: isDecimal ? 1 : 0,
-        });
-        requestAnimationFrame(update);
-      };
-
-      requestAnimationFrame(update);
-    });
+    const step = (time: number) => {
+      if (!start) start = time;
+      const progress = Math.min((time - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      counter.textContent = formatNumber(Math.round(target * eased));
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
 </script>

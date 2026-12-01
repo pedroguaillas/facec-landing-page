@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c4a6e"/>
+      <stop offset="0.55" stop-color="#082f49"/>
+      <stop offset="1" stop-color="#020b18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.35" r="0.55">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#a5f3fc"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fcd34d"/>
+      <stop offset="1" stop-color="#fef08a"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#0284c7"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <circle cx="1120" cy="600" r="220" fill="#22d3ee" opacity="0.06"/>
+
+  <g font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">
+    <!-- Marca -->
+    <g transform="translate(64,58)">
+      <g transform="scale(0.38)">
+        <path fill="#fff" d="M50.4 78.5a75.1 75.1 0 0 0-28.5 6.9l24.2-65.7c.7-2 1.9-3.2 3.4-3.2h29c1.5 0 2.7 1.2 3.4 3.2l24.2 65.7s-11.6-7-28.5-7L67 45.5c-.4-1.7-1.6-2.8-2.9-2.8-1.3 0-2.5 1.1-2.9 2.7L50.4 78.5Zm-1.1 28.2Zm-4.2-20.2c-2 6.6-.6 15.8 4.2 20.2a17.5 17.5 0 0 1 .2-.7 5.5 5.5 0 0 1 5.7-4.5c2.8.1 4.3 1.5 4.7 4.7.2 1.1.2 2.3.2 3.5v.4c0 2.7.7 5.2 2.2 7.4a13 13 0 0 0 5.7 4.9v-.3l-.2-.3c-1.8-5.6-.5-9.5 4.4-12.8l1.5-1a73 73 0 0 0 3.2-2.2 16 16 0 0 0 6.8-11.4c.3-2 .1-4-.6-6l-.8.6-1.6 1a37 37 0 0 1-22.4 2.7c-5-.7-9.7-2-13.2-6.2Z"/>
+      </g>
+      <text x="58" y="36" fill="#fff" font-size="30" font-weight="700" letter-spacing="2">FACEC</text>
+    </g>
+
+    <!-- Titular -->
+    <text x="64" y="215" fill="#fff" font-size="64" font-weight="700">Factura, cobra</text>
+    <text x="64" y="290" fill="#fff" font-size="64" font-weight="700">y controla tu</text>
+    <text x="64" y="365" fill="url(#hl)" font-size="64" font-weight="700">negocio</text>
+
+    <!-- Subtítulo -->
+    <text x="64" y="425" fill="#bae6fd" font-size="25" font-weight="500">Facturación electrónica + finanzas:</text>
+    <text x="64" y="459" fill="#bae6fd" font-size="25" font-weight="500">cobros, pagos, cajas, bancos e inventario.</text>
+
+    <!-- Pastillas -->
+    <g transform="translate(64,508)">
+      <rect width="232" height="50" rx="25" fill="url(#gold)"/>
+      <text x="116" y="33" text-anchor="middle" fill="#451a03" font-size="20" font-weight="700">Prueba gratis 1 mes</text>
+      <rect x="248" width="168" height="50" rx="25" fill="none" stroke="#7dd3fc" stroke-opacity="0.5" stroke-width="2"/>
+      <text x="332" y="33" text-anchor="middle" fill="#e0f2fe" font-size="20" font-weight="600">facec.ec</text>
+    </g>
+
+    <!-- Panel financiero -->
+    <g transform="translate(668,70)" filter="url(#sh)">
+      <rect width="470" height="440" rx="28" fill="#ffffff"/>
+      <text x="32" y="52" fill="#0c4a6e" font-size="22" font-weight="700">Salud de tu negocio</text>
+      <rect x="350" y="30" width="88" height="30" rx="15" fill="#dcfce7"/>
+      <text x="394" y="51" text-anchor="middle" fill="#15803d" font-size="15" font-weight="700">+18%</text>
+
+      <!-- KPIs -->
+      <g transform="translate(32,82)">
+        <rect width="128" height="88" rx="16" fill="#f0f9ff"/>
+        <text x="16" y="32" fill="#0369a1" font-size="14" font-weight="600">Por cobrar</text>
+        <text x="16" y="66" fill="#0c4a6e" font-size="25" font-weight="700">$2.340</text>
+        <rect x="139" width="128" height="88" rx="16" fill="#fff7ed"/>
+        <text x="155" y="32" fill="#c2410c" font-size="14" font-weight="600">Por pagar</text>
+        <text x="155" y="66" fill="#7c2d12" font-size="25" font-weight="700">$860</text>
+        <rect x="278" width="128" height="88" rx="16" fill="#ecfdf5"/>
+        <text x="294" y="32" fill="#047857" font-size="14" font-weight="600">Caja y bancos</text>
+        <text x="294" y="66" fill="#064e3b" font-size="25" font-weight="700">$5.120</text>
+      </g>
+
+      <!-- Gráfico ingresos vs gastos -->
+      <text x="32" y="212" fill="#475569" font-size="15" font-weight="600">Ingresos vs gastos</text>
+      <g transform="translate(32,226)">
+        <line x1="0" y1="150" x2="406" y2="150" stroke="#e2e8f0" stroke-width="2"/>
+        <!-- 6 meses: ingreso (azul) + gasto (gris) -->
+        <g>
+          <rect x="8"   y="70" width="24" height="80"  rx="5" fill="url(#bar)"/><rect x="36"  y="100" width="24" height="50" rx="5" fill="#cbd5e1"/>
+          <rect x="76"  y="56" width="24" height="94"  rx="5" fill="url(#bar)"/><rect x="104" y="96"  width="24" height="54" rx="5" fill="#cbd5e1"/>
+          <rect x="144" y="62" width="24" height="88"  rx="5" fill="url(#bar)"/><rect x="172" y="92"  width="24" height="58" rx="5" fill="#cbd5e1"/>
+          <rect x="212" y="40" width="24" height="110" rx="5" fill="url(#bar)"/><rect x="240" y="90"  width="24" height="60" rx="5" fill="#cbd5e1"/>
+          <rect x="280" y="30" width="24" height="120" rx="5" fill="url(#bar)"/><rect x="308" y="88"  width="24" height="62" rx="5" fill="#cbd5e1"/>
+          <rect x="348" y="12" width="24" height="138" rx="5" fill="#f59e0b"/><rect x="376" y="84"  width="24" height="66" rx="5" fill="#cbd5e1"/>
+        </g>
+        <polyline points="20,64 88,50 156,56 224,34 292,24 360,6" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+      </g>
+      <g transform="translate(260,212)" font-size="13" font-weight="600" fill="#64748b">
+        <rect y="-11" width="12" height="12" rx="3" fill="#0284c7"/><text x="18">Ingresos</text>
+        <rect x="100" y="-11" width="12" height="12" rx="3" fill="#cbd5e1"/><text x="118">Gastos</text>
+      </g>
+    </g>
+
+    <!-- Tarjeta factura flotante -->
+    <g transform="translate(600,452)" filter="url(#sh)">
+      <rect width="340" height="112" rx="20" fill="#0b1d33" stroke="#fcd34d" stroke-opacity="0.8" stroke-width="2"/>
+      <circle cx="44" cy="56" r="22" fill="#22c55e"/>
+      <path d="M34 56 l7 7 l14 -15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="80" y="46" fill="#fff" font-size="19" font-weight="700">Factura 001-001-000245</text>
+      <text x="80" y="76" fill="#86efac" font-size="16" font-weight="600">Autorizada por el SRI · $112,00</text>
+    </g>
+  </g>
+</svg>

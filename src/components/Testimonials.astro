@@ -1,0 +1,83 @@
+---
+const testimonials = [
+  {
+    name: "Jaqueline Gonzales",
+    quote:
+      "Probé FACEC para uso personal y fue tan eficiente que se lo he recomendado a muchos de mis clientes.",
+  },
+  {
+    name: "Ronal Paucar",
+    quote:
+      "Empecé solo facturando, pero cuando me contaron del plan financiero no dudé en contratarlo. Ahora tengo el control total de mis finanzas.",
+  },
+  {
+    name: "Edison Solorzano",
+    quote:
+      "FACEC me facilitó llevar el inventario de mi negocio. Ahora controlo mi stock y, lo más importante, conozco mis números.",
+  },
+];
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+---
+
+<section
+  id="testimonios"
+  class="relative py-20 overflow-hidden bg-gradient-to-b from-white to-sky-50 dark:from-[#020b18] dark:to-[#071527]"
+>
+  <div class="container mx-auto px-6 relative z-10">
+    <!-- Header -->
+    <div class="text-center mb-14">
+      <span
+        class="reveal reveal-up inline-flex items-center gap-2 bg-sky-100 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide"
+      >
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"
+          ><path
+            fill-rule="evenodd"
+            d="M18 10c0 3.866-3.582 7-8 7a8.84 8.84 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7z"
+            clip-rule="evenodd"></path></svg
+        >
+        Testimonios
+      </span>
+      <h2 class="reveal reveal-up reveal-delay-1 text-4xl lg:text-5xl font-extrabold text-sky-900 dark:text-white">
+        Lo que dicen
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-cyan-500">nuestros clientes</span>
+      </h2>
+    </div>
+
+    <!-- Tarjetas: apiladas en móvil, 3 columnas en escritorio -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      {
+        testimonials.map((t, i) => (
+          <figure
+            class={`reveal reveal-up reveal-delay-${i + 1} flex flex-col bg-white dark:bg-white/5 rounded-3xl border border-sky-100 dark:border-white/10 shadow-md dark:shadow-none p-7 card-hover`}
+          >
+            <svg class="w-8 h-8 text-sky-200 dark:text-sky-500/30 mb-4" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M9.3 6C5.3 8.1 3 11.6 3 16.2V26h9.2v-9.3H7.6c0-3 1.4-5.2 4.4-6.9L9.3 6zm16 0c-4 2.1-6.3 5.6-6.3 10.2V26h9.2v-9.3h-4.6c0-3 1.4-5.2 4.4-6.9L25.3 6z" />
+            </svg>
+            <blockquote class="flex-1 text-sky-950 dark:text-slate-200 leading-relaxed">
+              <p>{t.quote}</p>
+            </blockquote>
+            <figcaption class="flex items-center gap-3 mt-6 pt-6 border-t border-sky-100 dark:border-white/10">
+              <span
+                class="w-11 h-11 flex-shrink-0 rounded-full bg-gradient-to-br from-sky-600 to-sky-800 text-white font-bold text-sm flex items-center justify-center"
+                aria-hidden="true"
+              >
+                {initials(t.name)}
+              </span>
+              <span>
+                <span class="block font-bold text-sky-950 dark:text-white">{t.name}</span>
+                <span class="block text-xs text-sky-600 dark:text-slate-400">Cliente de FACEC</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

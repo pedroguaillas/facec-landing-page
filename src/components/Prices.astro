@@ -1,310 +1,574 @@
 ---
-const pricesMonths = [
-    {
-        price: 5,
-        plan: "Plan básico",
-        icon: "🌱",
-        caracteristics: ["Hasta 65 comprobantes", "Soporte por email", "Panel de administración"],
-        featured: false,
-    },
-    {
-        price: 10,
-        plan: "Plan medium",
-        icon: "🚀",
-        caracteristics: ["Hasta 150 comprobantes", "Soporte prioritario", "Panel de administración", "Reportes"],
-        featured: true,
-    },
-    {
-        price: 15,
-        plan: "Plan pro",
-        icon: "⭐",
-        caracteristics: ["Hasta 300 comprobantes", "Soporte 24/7", "Panel de administración", "Reportes"],
-        featured: false,
-    },
-    {
-        price: 20,
-        plan: "Plan ilimitado",
-        icon: "♾️",
-        caracteristics: [
-            "Sin límite de comprobantes",
-            "Soporte dedicado",
-            "Panel de administración",
-            "Reportes",
-            "API access",
-        ],
-        featured: false,
-    },
-];
+// Calculadora de precios (solo planes anuales, IVA incluido).
+// Datos: src/data/pricing.js · Lógica compartida con el navegador: src/lib/pricing.js
+// El HTML sale ya calculado con el estado por defecto (25 al mes, nivel 300, sin firma),
+// así la sección es útil aunque el JavaScript no cargue.
+import { pricing, computeState, chartRows, formatMoney, tierLabel, PLAN_IDS } from "../lib/pricing.js";
 
-const pricesYears = [
-    {
-        price: 20,
-        plan: "Plan anual",
-        icon: "📅",
-        badge: "Ahorra 30%",
-        caracteristics: ["Hasta 175 comprobantes", "Soporte prioritario", "Panel de administración", "Reportes"],
-        featured: false,
-    },
-    {
-        price: 35,
-        plan: "Sistema + Firma",
-        icon: "🔐",
-        badge: "Todo incluido",
-        caracteristics: [
-            "Hasta 175 comprobantes",
-            "Firma electrónica incluida",
-            "Soporte 24/7",
-            "Panel de administración",
-            "Reportes",
-        ],
-        featured: true,
-    },
-];
+const DEFAULT_FIRMA = "sin";
+const DEFAULT_CHART_PLAN = "financiero";
+const s = computeState({ monthly: pricing.slider.default, firma: DEFAULT_FIRMA });
+const bars = chartRows(DEFAULT_CHART_PLAN, DEFAULT_FIRMA);
+const unlimitedIdx = pricing.tiers.findIndex((t) => t.limit === null);
+
+const cards = PLAN_IDS.map((id) => ({ id, ...pricing.plans[id], state: s.plans[id], featured: id === "financiero" }));
+const valueText = (m: number) => `${m >= pricing.slider.max ? `${pricing.slider.max} o más` : m} comprobantes al mes`;
+const check =
+  "M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z";
 ---
 
 <section id="precios" class="relative bg-sky-50 dark:bg-[#071527] py-20 overflow-hidden">
-    <!-- Decorative blobs (light) / glow (dark) -->
-    <div
-        class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-sky-200 dark:bg-sky-500 opacity-25 dark:opacity-5 rounded-full blur-3xl"
-    >
+  <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-sky-200 dark:bg-sky-500 opacity-25 dark:opacity-5 rounded-full blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 bg-cyan-200 dark:bg-cyan-500 opacity-25 dark:opacity-5 rounded-full blur-3xl"></div>
+
+  <div class="container mx-auto px-6 relative z-10">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <span class="reveal reveal-up inline-flex items-center gap-2 bg-sky-100 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
+        Planes y precios
+      </span>
+      <h2 class="reveal reveal-up reveal-delay-1 text-4xl lg:text-5xl font-extrabold text-sky-900 dark:text-white mb-4">
+        ¿Cuánto te cuesta <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-cyan-500">facturar?</span>
+      </h2>
+      <p class="reveal reveal-up reveal-delay-2 text-sky-700 dark:text-slate-400 text-lg max-w-xl mx-auto">
+        Mueve la barra y descubre tu plan ideal y cuánto pagas por cada comprobante.
+      </p>
     </div>
-    <div
-        class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 bg-cyan-200 dark:bg-cyan-500 opacity-25 dark:opacity-5 rounded-full blur-3xl"
-    >
-    </div>
 
-    <div class="container mx-auto px-6 relative z-10">
-        <!-- Header -->
-        <div class="text-center mb-14">
-            <span
-                class="reveal reveal-up inline-flex items-center gap-2 bg-sky-100 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide"
-            >
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"
-                    ><path
-                        d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"
-                    ></path><path
-                        fill-rule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z"
-                        clip-rule="evenodd"></path></svg
-                >
-                Planes y precios
-            </span>
-            <h2
-                class="reveal reveal-up reveal-delay-1 text-4xl lg:text-5xl font-extrabold text-sky-900 dark:text-white mb-4"
-            >
-                Lo mejor al <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-cyan-500"
-                    >mejor precio</span
-                >
-            </h2>
-            <p class="reveal reveal-up reveal-delay-2 text-sky-700 dark:text-slate-400 text-lg max-w-xl mx-auto">
-                Diseñado para ti. Elige el plan que se adapta a tu negocio y empieza a facturar hoy.
-            </p>
+    <div id="price-calc" data-default-firma={DEFAULT_FIRMA} data-default-chart={DEFAULT_CHART_PLAN}>
+      <!-- 1–3. Controles -->
+      <div class="reveal reveal-up max-w-4xl mx-auto rounded-3xl bg-white dark:bg-white/5 border border-sky-100 dark:border-white/10 shadow-lg dark:shadow-none p-6 sm:p-8 mb-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
+          <label for="calc-range" class="text-lg font-bold text-sky-950 dark:text-white">
+            ¿Cuántos comprobantes emites al mes?
+          </label>
+          <div class="flex items-center gap-2">
+            <label for="calc-number" class="sr-only">Comprobantes al mes (valor exacto)</label>
+            <input
+              id="calc-number"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="1"
+              value={pricing.slider.default}
+              class="w-24 h-11 text-center text-lg font-bold rounded-xl border-2 border-sky-200 dark:border-sky-500/30 bg-white dark:bg-[#020b18] text-sky-950 dark:text-white focus:outline-none focus:border-sky-500 tabular-nums"
+            />
+            <span class="text-sm text-sky-700 dark:text-slate-400">al mes</span>
+          </div>
         </div>
 
-        <!-- Prueba gratis -->
-        <div
-            class="reveal reveal-up max-w-3xl mx-auto mb-14 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-sky-200 dark:border-white/10 bg-white dark:bg-white/5 px-6 py-5"
-        >
-            <p class="text-sky-900 dark:text-slate-200 text-center sm:text-left">
-                <strong>¿Quieres probar primero?</strong> Usa FACEC gratis durante 1 mes con todas las funciones.
-            </p>
-            <a
-                href="https://app.facec.ec/register"
-                target="_blank"
-                class="flex-shrink-0 rounded-full bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm px-6 py-2.5 transition-colors"
-            >
-                Crear cuenta gratis
-            </a>
+        <input
+          id="calc-range"
+          type="range"
+          min={pricing.slider.min}
+          max={pricing.slider.max}
+          step={pricing.slider.step}
+          value={pricing.slider.default}
+          aria-valuetext={valueText(pricing.slider.default)}
+          class="w-full h-2 accent-sky-600 dark:accent-sky-400 cursor-pointer"
+        />
+        <div class="flex justify-between text-xs text-sky-700/70 dark:text-slate-500 mt-2 tabular-nums" aria-hidden="true">
+          <span>{pricing.slider.min}</span>
+          <output id="calc-value" for="calc-range calc-number" class="font-semibold text-sky-800 dark:text-slate-300">
+            {valueText(pricing.slider.default)}
+          </output>
+          <span>{pricing.slider.max} o más</span>
         </div>
+        <p class="text-xs text-sky-700/70 dark:text-slate-500 mt-3">
+          Facturas, notas de crédito y retenciones cuentan como comprobantes.
+        </p>
 
-        <!-- Planes mensuales -->
-        <div class="flex items-center gap-4 mb-8">
-            <div class="flex-1 h-px bg-sky-200 dark:bg-white/10"></div>
-            <h3 class="reveal reveal-up text-sky-900 dark:text-slate-200 text-xl font-bold whitespace-nowrap">
-                Planes mensuales
-            </h3>
-            <div class="flex-1 h-px bg-sky-200 dark:bg-white/10"></div>
-        </div>
+        <!-- Firma -->
+        <fieldset class="mt-6">
+          <legend class="text-sm font-semibold text-sky-950 dark:text-white mb-2">Firma electrónica</legend>
+          <div class="inline-flex flex-wrap rounded-2xl bg-sky-50 dark:bg-white/5 border border-sky-100 dark:border-white/10 p-1 gap-1">
+            <label class="seg">
+              <input type="radio" name="calc-firma" value="sin" class="sr-only" checked={DEFAULT_FIRMA === "sin"} />
+              <span>Sin firma</span>
+            </label>
+            <label class="seg">
+              <input type="radio" name="calc-firma" value="con" class="sr-only" checked={DEFAULT_FIRMA === "con"} />
+              <span>Con firma electrónica (1 año)</span>
+            </label>
+          </div>
+        </fieldset>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <!-- Niveles -->
+        <fieldset class="mt-6">
+          <legend class="text-sm font-semibold text-sky-950 dark:text-white mb-3">Comprobantes al año</legend>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {
-                pricesMonths.map((price, index) => (
-                    <article
-                        class={`reveal reveal-up reveal-delay-${index + 1} relative rounded-3xl overflow-hidden flex flex-col
-          ${
-              price.featured
-                  ? "bg-gradient-to-b from-sky-600 to-sky-800 text-white shadow-2xl shadow-sky-300/30 dark:shadow-sky-900/50 scale-105"
-                  : "bg-white dark:bg-white/5 border border-sky-100 dark:border-white/10 shadow-lg text-sky-900 dark:text-white"
-          } card-hover`}
-                    >
-                        {price.featured && (
-                            <div class="absolute top-4 right-4 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">
-                                ⭐ Popular
-                            </div>
-                        )}
-
-                        <div class="p-7 flex flex-col flex-1">
-                            <div
-                                class={`w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-5 mx-auto
-              ${price.featured ? "bg-white/20" : "bg-sky-100 dark:bg-sky-500/10"}`}
-                            >
-                                {price.icon}
-                            </div>
-
-                            <h4
-                                class={`text-lg font-bold text-center mb-1 ${price.featured ? "text-white" : "text-sky-900 dark:text-white"}`}
-                            >
-                                {price.plan}
-                            </h4>
-
-                            <div class="text-center my-5">
-                                <span
-                                    class={`text-5xl font-extrabold ${price.featured ? "text-white" : "text-sky-700 dark:text-sky-300"}`}
-                                >
-                                    ${price.price}
-                                </span>
-                                <span
-                                    class={`text-sm ml-1 ${price.featured ? "text-sky-200" : "text-sky-400 dark:text-slate-500"}`}
-                                >
-                                    /mes
-                                </span>
-                            </div>
-
-                            <ul class="space-y-2 mb-6 flex-1">
-                                {price.caracteristics.map((c) => (
-                                    <li
-                                        class={`flex items-center gap-2 text-sm ${price.featured ? "text-sky-100" : "text-gray-600 dark:text-slate-400"}`}
-                                    >
-                                        <svg
-                                            class={`w-4 h-4 flex-shrink-0 ${price.featured ? "text-sky-300" : "text-sky-500 dark:text-sky-400"}`}
-                                            fill="currentColor"
-                                            viewBox="0 0 20 20"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"
-                                            />
-                                        </svg>
-                                        {c}
-                                    </li>
-                                ))}
-                            </ul>
-
-                            <a
-                                href="https://app.facec.ec"
-                                class={`block text-center rounded-full py-2.5 px-5 font-semibold text-sm transition-all btn-hover
-              ${price.featured ? "bg-white text-sky-700 hover:bg-sky-50" : "bg-sky-600 text-white hover:bg-sky-700"}`}
-                            >
-                                Contratar ahora
-                            </a>
-                        </div>
-                    </article>
-                ))
+              pricing.tiers.map((t, i) => (
+                <label class={`chip ${i === pricing.tiers.length - 1 ? "col-span-2 sm:col-span-1" : ""}`} data-chip={i}>
+                  <input type="radio" name="calc-tier" value={i} class="sr-only" checked={i === s.tier} />
+                  <span class="chip-body">
+                    <span class="block font-extrabold text-base tabular-nums">{tierLabel(t)}</span>
+                    <span class="block text-[11px] opacity-75">{t.reference}</span>
+                    <span class="chip-ideal" data-ideal hidden={i !== s.recommended}>Tu plan ideal</span>
+                  </span>
+                </label>
+              ))
             }
-        </div>
+          </div>
+        </fieldset>
+      </div>
 
-        <!-- Otros planes -->
-        <div class="flex items-center gap-4 mb-8">
-            <div class="flex-1 h-px bg-sky-200 dark:bg-white/10"></div>
-            <h3 class="reveal reveal-up text-sky-900 dark:text-slate-200 text-xl font-bold whitespace-nowrap">
-                Otros planes
-            </h3>
-            <div class="flex-1 h-px bg-sky-200 dark:bg-white/10"></div>
-        </div>
+      <!-- 4. Tarjetas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        {
+          cards.map((c, i) => (
+            <article
+              data-plan={c.id}
+              class={`reveal reveal-up reveal-delay-${i + 1} relative flex flex-col rounded-3xl p-7 sm:p-8 ${
+                c.featured
+                  ? "bg-gradient-to-b from-sky-800 to-sky-950 dark:from-[#0b1d33] dark:to-[#020b18] text-white border-2 border-amber-300/80 shadow-2xl shadow-sky-900/20"
+                  : "bg-white dark:bg-white/5 border border-sky-100 dark:border-white/10 shadow-lg text-sky-950 dark:text-white"
+              }`}
+            >
+              {c.featured && (
+                <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-300 to-yellow-200 text-amber-950 text-xs font-bold px-4 py-1 rounded-full shadow">
+                  Recomendado
+                </span>
+              )}
+              <h3 class="text-xl font-extrabold">{c.name}</h3>
+              <p class={`text-sm mt-1 ${c.featured ? "text-sky-200" : "text-sky-700 dark:text-slate-400"}`}>{c.tagline}</p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
-            {
-                pricesYears.map((price, index) => (
-                    <article
-                        class={`reveal reveal-up reveal-delay-${index + 1} relative rounded-3xl overflow-hidden flex flex-col
-          ${
-              price.featured
-                  ? "bg-gradient-to-b from-sky-600 to-sky-800 text-white shadow-2xl shadow-sky-300/30 dark:shadow-sky-900/50"
-                  : "bg-white dark:bg-white/5 border border-sky-100 dark:border-white/10 shadow-lg text-sky-900 dark:text-white"
-          } card-hover`}
-                    >
-                        {price.badge && (
-                            <div
-                                class={`absolute top-4 right-4 text-xs font-bold px-3 py-1 rounded-full
-              ${price.featured ? "bg-yellow-400 text-yellow-900" : "bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400"}`}
-                            >
-                                {price.badge}
-                            </div>
-                        )}
+              <div class="mt-6">
+                <span class="text-5xl font-extrabold tabular-nums" data-field="price" data-value={c.state.price}>
+                  {c.state.priceText}
+                </span>
+                <span class={`text-sm ml-1 ${c.featured ? "text-sky-200" : "text-sky-500 dark:text-slate-500"}`}>/año</span>
+                <p class={`text-xs mt-1 ${c.featured ? "text-sky-200" : "text-sky-600 dark:text-slate-500"}`}>
+                  IVA incluido · equivale a <span data-field="monthly">{c.state.monthlyText}</span> al mes
+                </p>
+              </div>
 
-                        <div class="p-7 flex flex-col flex-1">
-                            <div
-                                class={`w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-5 mx-auto
-              ${price.featured ? "bg-white/20" : "bg-sky-100 dark:bg-sky-500/10"}`}
-                            >
-                                {price.icon}
-                            </div>
+              <p
+                class={`mt-5 rounded-2xl px-4 py-3 text-base ${
+                  c.featured ? "bg-amber-300/15 text-amber-100" : "bg-sky-50 dark:bg-sky-500/10 text-sky-900 dark:text-sky-200"
+                }`}
+              >
+                Te sale a{" "}
+                <strong
+                  class={`text-2xl font-extrabold tabular-nums ${c.featured ? "text-amber-200" : "text-sky-700 dark:text-sky-300"}`}
+                  data-field="unit"
+                  data-value={c.state.unit}
+                >
+                  {c.state.unitText}
+                </strong>{" "}
+                por comprobante
+              </p>
 
-                            <h4
-                                class={`text-lg font-bold text-center mb-1 ${price.featured ? "text-white" : "text-sky-900 dark:text-white"}`}
-                            >
-                                {price.plan}
-                            </h4>
+              <p class={`tip mt-3 text-sm ${c.featured ? "text-emerald-200" : "text-emerald-700 dark:text-emerald-400"}`} data-field="tip" hidden={!c.state.tip}>
+                {c.state.tip}
+              </p>
+              <p class={`mt-3 text-sm ${c.featured ? "text-amber-200" : "text-amber-700 dark:text-amber-400"}`} data-field="shortfall" hidden={!s.shortfall}>
+                {s.shortfall}
+              </p>
 
-                            <div class="text-center my-5">
-                                <span
-                                    class={`text-5xl font-extrabold ${price.featured ? "text-white" : "text-sky-700 dark:text-sky-300"}`}
-                                >
-                                    ${price.price}
-                                </span>
-                                <span
-                                    class={`text-sm ml-1 ${price.featured ? "text-sky-200" : "text-sky-400 dark:text-slate-500"}`}
-                                >
-                                    /año
-                                </span>
-                            </div>
+              {c.featuresIntro && (
+                <p class={`mt-6 text-sm font-semibold ${c.featured ? "text-white" : ""}`}>{c.featuresIntro}</p>
+              )}
+              <ul class={`space-y-2 flex-1 ${c.featuresIntro ? "mt-3" : "mt-6"}`}>
+                {c.features.map((f) => (
+                  <li class={`flex gap-2 text-sm ${c.featured ? "text-sky-100" : "text-gray-600 dark:text-slate-400"}`}>
+                    <svg class={`w-4 h-4 mt-0.5 flex-shrink-0 ${c.featured ? "text-amber-300" : "text-sky-500"}`} fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path fill-rule="evenodd" d={check} clip-rule="evenodd" />
+                    </svg>
+                    {f}
+                  </li>
+                ))}
+                <li
+                  data-field="firma"
+                  hidden={DEFAULT_FIRMA !== "con"}
+                  class={`flex gap-2 text-sm font-semibold ${c.featured ? "text-amber-200" : "text-sky-800 dark:text-sky-300"}`}
+                >
+                  <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path fill-rule="evenodd" d={check} clip-rule="evenodd" />
+                  </svg>
+                  Firma electrónica de 1 año incluida
+                </li>
+              </ul>
 
-                            <ul class="space-y-2 mb-6 flex-1">
-                                {price.caracteristics.map((c) => (
-                                    <li
-                                        class={`flex items-center gap-2 text-sm ${price.featured ? "text-sky-100" : "text-gray-600 dark:text-slate-400"}`}
-                                    >
-                                        <svg
-                                            class={`w-4 h-4 flex-shrink-0 ${price.featured ? "text-sky-300" : "text-sky-500 dark:text-sky-400"}`}
-                                            fill="currentColor"
-                                            viewBox="0 0 20 20"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"
-                                            />
-                                        </svg>
-                                        {c}
-                                    </li>
-                                ))}
-                            </ul>
-
-                            <a
-                                href="https://app.facec.ec"
-                                class={`block text-center rounded-full py-2.5 px-5 font-semibold text-sm transition-all btn-hover
-              ${price.featured ? "bg-white text-sky-700 hover:bg-sky-50" : "bg-sky-600 text-white hover:bg-sky-700"}`}
-                            >
-                                Contratar ahora
-                            </a>
-                        </div>
-                    </article>
-                ))
-            }
-        </div>
-
-        <div class="reveal reveal-up reveal-delay-4 mt-12 text-center">
-            <p class="text-sky-600 dark:text-slate-400 text-sm">
-                ¿Tienes dudas sobre qué plan elegir?
+              <div class="mt-7 flex flex-col gap-3">
                 <a
-                    href="https://wa.me/593959649714"
-                    class="font-semibold underline underline-offset-2 hover:text-sky-800 dark:hover:text-sky-300 transition-colors"
+                  href={pricing.registerUrl}
+                  target="_blank"
+                  class={`text-center rounded-full py-3 px-5 font-bold text-sm btn-hover ${
+                    c.featured ? "bg-amber-300 text-amber-950 hover:bg-amber-200" : "bg-sky-600 text-white hover:bg-sky-700"
+                  }`}
                 >
-                    Contáctanos por WhatsApp
+                  Prueba gratis 1 mes
                 </a>
-                y te ayudamos.
-            </p>
+                <a
+                  href={c.state.wa}
+                  data-field="wa"
+                  target="_blank"
+                  rel="noopener"
+                  class={`text-center rounded-full py-3 px-5 font-semibold text-sm border transition-colors ${
+                    c.featured
+                      ? "border-white/30 text-white hover:bg-white/10"
+                      : "border-sky-200 dark:border-white/15 text-sky-700 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-white/5"
+                  }`}
+                >
+                  Comprar por WhatsApp
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- 5. Frase de venta del Financiero -->
+      <p class="reveal reveal-up max-w-3xl mx-auto text-center text-sky-900 dark:text-slate-200 text-lg mt-8">
+        Por solo <strong data-field="upsell-diff">{s.upsell.diffText} más al año</strong>
+        (<strong data-field="upsell-month">{s.upsell.diffMonthlyText} al mes</strong>) pasas de facturar a controlar tus finanzas.
+        <span data-field="upsell-firma" hidden={!s.firmaSavingText}>
+          Y en el Plan Financiero la firma te cuesta <span data-field="firma-saving">{s.firmaSavingText ?? ""}</span> menos.
+        </span>
+      </p>
+
+      <!-- Anuncios para lectores de pantalla -->
+      <p id="calc-live" class="sr-only" aria-live="polite"></p>
+
+      <!-- 6. Gráfico -->
+      <div class="reveal reveal-up max-w-3xl mx-auto mt-14 rounded-3xl bg-white dark:bg-white/5 border border-sky-100 dark:border-white/10 shadow-lg dark:shadow-none p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <h3 class="text-lg font-bold text-sky-950 dark:text-white">Mientras más facturas, menos pagas por comprobante</h3>
+          <fieldset>
+            <legend class="sr-only">Plan del gráfico</legend>
+            <div class="inline-flex rounded-xl bg-sky-50 dark:bg-white/5 border border-sky-100 dark:border-white/10 p-1 gap-1 text-xs">
+              {PLAN_IDS.map((id) => (
+                <label class="seg seg-sm">
+                  <input type="radio" name="calc-chart-plan" value={id} class="sr-only" checked={id === DEFAULT_CHART_PLAN} />
+                  <span>{pricing.plans[id].name.replace("Plan ", "")}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
         </div>
+        <ul class="space-y-3">
+          {
+            bars.map((b) => (
+              <li class="bar-row grid grid-cols-[4.5rem_1fr_3.5rem] items-center gap-3" data-bar-row={b.idx} data-selected={b.idx === s.tier ? "" : undefined}>
+                <span class="text-sm font-semibold text-sky-900 dark:text-slate-300 tabular-nums">{tierLabel(pricing.tiers[b.idx])}</span>
+                <span class="h-3 rounded-full bg-sky-100 dark:bg-white/10 overflow-hidden">
+                  <span class="bar block h-full rounded-full" data-bar style={`width:${b.width}%`}></span>
+                </span>
+                <span class="text-sm font-bold text-sky-900 dark:text-white tabular-nums text-right" data-bar-value>{b.unitText}</span>
+              </li>
+            ))
+          }
+          <li class="bar-row grid grid-cols-[4.5rem_1fr] items-center gap-3" data-bar-row={unlimitedIdx} data-selected={unlimitedIdx === s.tier ? "" : undefined}>
+            <span class="text-sm font-semibold text-sky-900 dark:text-slate-300">Ilimitado</span>
+            <span class="text-sm text-sky-700 dark:text-slate-400">Sin límite: mientras más emites, más barato te sale</span>
+          </li>
+        </ul>
+        <p class="text-xs text-sky-700/70 dark:text-slate-500 mt-5">
+          Costo por comprobante usando toda la capacidad de cada plan.
+        </p>
+      </div>
     </div>
+
+    <!-- 9. Tabla completa (útil sin JavaScript) -->
+    <details class="max-w-3xl mx-auto mt-8 rounded-2xl bg-white/70 dark:bg-white/[0.03] border border-sky-100 dark:border-white/10 group">
+      <summary class="cursor-pointer select-none px-6 py-4 font-semibold text-sky-900 dark:text-white">
+        Ver todos los precios
+      </summary>
+      <div class="px-4 sm:px-6 pb-6 overflow-x-auto">
+        <table class="w-full text-sm text-left tabular-nums">
+          <thead class="text-sky-700 dark:text-slate-400">
+            <tr class="border-b border-sky-100 dark:border-white/10">
+              <th scope="col" class="py-2 pr-3 font-semibold">Comprobantes al año</th>
+              <th scope="col" class="py-2 px-2 font-semibold">Facturación</th>
+              <th scope="col" class="py-2 px-2 font-semibold">Facturación + firma</th>
+              <th scope="col" class="py-2 px-2 font-semibold">Financiero</th>
+              <th scope="col" class="py-2 pl-2 font-semibold">Financiero + firma</th>
+            </tr>
+          </thead>
+          <tbody class="text-sky-950 dark:text-slate-200">
+            {
+              pricing.tiers.map((t) => (
+                <tr class="border-b border-sky-50 dark:border-white/5">
+                  <th scope="row" class="py-2 pr-3 font-semibold">{tierLabel(t)}</th>
+                  <td class="py-2 px-2">{formatMoney(t.prices.facturacion.sin)}</td>
+                  <td class="py-2 px-2">{formatMoney(t.prices.facturacion.con)}</td>
+                  <td class="py-2 px-2">{formatMoney(t.prices.financiero.sin)}</td>
+                  <td class="py-2 pl-2">{formatMoney(t.prices.financiero.con)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="text-xs text-sky-700/70 dark:text-slate-500 mt-3">
+          Precios anuales con IVA incluido. Paquete de {pricing.extraPack.size} comprobantes adicionales:
+          {formatMoney(pricing.extraPack.price)} (en cualquier plan con límite).
+        </p>
+      </div>
+    </details>
+
+    <!-- 10. Nota final -->
+    <p class="text-center text-sm text-sky-700 dark:text-slate-400 mt-10">
+      Todos los planes son anuales e incluyen IVA. Prueba gratis 1 mes, una por RUC.
+    </p>
+    <p class="text-center text-sky-600 dark:text-slate-400 text-sm mt-3">
+      ¿Tienes dudas sobre qué plan elegir?
+      <a href={`https://wa.me/${pricing.whatsapp}`} class="font-semibold underline underline-offset-2 hover:text-sky-800 dark:hover:text-sky-300 transition-colors">
+        Contáctanos por WhatsApp
+      </a>
+      y te ayudamos.
+    </p>
+  </div>
 </section>
+
+<script>
+  import { pricing, computeState, chartRows, formatMoney, formatUnit } from "../lib/pricing.js";
+
+  const root = document.getElementById("price-calc");
+  if (root) initCalculator(root);
+
+  function initCalculator(root: HTMLElement) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const range = root.querySelector<HTMLInputElement>("#calc-range")!;
+    const number = root.querySelector<HTMLInputElement>("#calc-number")!;
+    const valueOut = root.querySelector<HTMLOutputElement>("#calc-value")!;
+    const live = root.querySelector<HTMLElement>("#calc-live")!;
+    const { min, max, step } = pricing.slider;
+
+    let monthly = Number(range.value);
+    let firma = root.querySelector<HTMLInputElement>('input[name="calc-firma"]:checked')?.value ?? "sin";
+    let chartPlan = root.querySelector<HTMLInputElement>('input[name="calc-chart-plan"]:checked')?.value ?? "financiero";
+    let manualTier: number | null = null;
+    let lastRecommended = -1;
+    let liveTimer = 0;
+
+    const valueText = (m: number) => `${m >= max ? `${max} o más` : m} comprobantes al mes`;
+    const $ = (el: ParentNode, field: string) => el.querySelector<HTMLElement>(`[data-field="${field}"]`)!;
+
+    // Conteo corto (~300 ms) entre el valor anterior y el nuevo.
+    function tween(el: HTMLElement, to: number, format: (n: number) => string) {
+      const from = Number(el.dataset.value ?? to);
+      el.dataset.value = String(to);
+      if (reduced.matches || from === to) {
+        el.textContent = format(to);
+        return;
+      }
+      const start = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min((now - start) / 300, 1);
+        const v = from + (to - from) * (1 - Math.pow(1 - p, 3));
+        el.textContent = format(p < 1 ? v : to);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function render() {
+      const s = computeState({ monthly, tierIdx: manualTier ?? undefined, firma });
+
+      range.setAttribute("aria-valuetext", valueText(monthly));
+      valueOut.textContent = valueText(monthly);
+
+      // Chips
+      root.querySelectorAll<HTMLElement>("[data-chip]").forEach((chip) => {
+        const i = Number(chip.dataset.chip);
+        chip.querySelector<HTMLInputElement>("input")!.checked = i === s.tier;
+        const ideal = chip.querySelector<HTMLElement>("[data-ideal]")!;
+        ideal.hidden = i !== s.recommended;
+        if (i === s.recommended && s.recommended !== lastRecommended && lastRecommended !== -1 && !reduced.matches) {
+          chip.classList.remove("chip-pop");
+          void chip.offsetWidth; // reinicia la animación
+          chip.classList.add("chip-pop");
+        }
+      });
+      lastRecommended = s.recommended;
+
+      // Tarjetas
+      root.querySelectorAll<HTMLElement>("[data-plan]").forEach((card) => {
+        const p = s.plans[card.dataset.plan as "facturacion" | "financiero"];
+        tween($(card, "price"), p.price, (n) => formatMoney(Math.round(n)));
+        tween($(card, "unit"), p.unit, formatUnit);
+        $(card, "monthly").textContent = p.monthlyText;
+        const tip = $(card, "tip");
+        tip.hidden = !p.tip;
+        tip.textContent = p.tip ?? "";
+        const shortfall = $(card, "shortfall");
+        shortfall.hidden = !s.shortfall;
+        shortfall.textContent = s.shortfall ?? "";
+        $(card, "firma").hidden = firma !== "con";
+        ($(card, "wa") as HTMLAnchorElement).href = p.wa;
+      });
+
+      // Frase de venta
+      $(root, "upsell-diff").textContent = `${s.upsell.diffText} más al año`;
+      $(root, "upsell-month").textContent = `${s.upsell.diffMonthlyText} al mes`;
+      $(root, "upsell-firma").hidden = !s.firmaSavingText;
+      $(root, "firma-saving").textContent = s.firmaSavingText ?? "";
+
+      // Gráfico
+      const bars = chartRows(chartPlan as "facturacion" | "financiero", firma);
+      root.querySelectorAll<HTMLElement>("[data-bar-row]").forEach((row) => {
+        const i = Number(row.dataset.barRow);
+        row.toggleAttribute("data-selected", i === s.tier);
+        const b = bars.find((x) => x.idx === i);
+        if (!b) return;
+        row.querySelector<HTMLElement>("[data-bar]")!.style.width = `${b.width}%`;
+        row.querySelector<HTMLElement>("[data-bar-value]")!.textContent = b.unitText;
+      });
+
+      // Anuncio (con pausa para no saturar mientras se arrastra la barra)
+      clearTimeout(liveTimer);
+      liveTimer = window.setTimeout(() => {
+        const tierName = pricing.tiers[s.tier].limit === null ? "ilimitado" : `${pricing.tiers[s.tier].limit} comprobantes al año`;
+        live.textContent =
+          `Plan de ${tierName}, ${firma === "con" ? "con" : "sin"} firma. ` +
+          `Facturación ${s.plans.facturacion.priceText} al año, ${s.plans.facturacion.unitText} por comprobante. ` +
+          `Financiero ${s.plans.financiero.priceText} al año, ${s.plans.financiero.unitText} por comprobante.`;
+      }, 600);
+    }
+
+    range.addEventListener("input", () => {
+      monthly = Number(range.value);
+      number.value = String(monthly);
+      manualTier = null;
+      render();
+    });
+
+    number.addEventListener("input", () => {
+      const n = Math.floor(Number(number.value));
+      if (!Number.isFinite(n) || n < 1) return;
+      monthly = Math.min(n, 100000);
+      range.value = String(Math.min(max, Math.max(min, Math.round(monthly / step) * step)));
+      manualTier = null;
+      render();
+    });
+    number.addEventListener("blur", () => {
+      if (!number.value || Number(number.value) < 1) number.value = String(monthly);
+    });
+
+    root.addEventListener("change", (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === "calc-firma") firma = t.value;
+      else if (t.name === "calc-tier") manualTier = Number(t.value);
+      else if (t.name === "calc-chart-plan") chartPlan = t.value;
+      else return;
+      render();
+    });
+
+    // Por si el navegador restauró valores del formulario al volver atrás.
+    monthly = Number(number.value) >= 1 ? Math.floor(Number(number.value)) : monthly;
+    render();
+  }
+</script>
+
+<style>
+  /* Segmentados (firma / plan del gráfico) */
+  .seg {
+    cursor: pointer;
+  }
+  .seg > span {
+    display: block;
+    padding: 0.55rem 1rem;
+    border-radius: 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #0369a1;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .seg-sm > span {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    border-radius: 0.6rem;
+  }
+  :global(.dark) .seg > span {
+    color: #cbd5e1;
+  }
+  .seg input:checked + span {
+    background: #0284c7;
+    color: white;
+  }
+  .seg input:focus-visible + span,
+  .chip input:focus-visible + .chip-body {
+    outline: 2px solid #0ea5e9;
+    outline-offset: 2px;
+  }
+
+  /* Chips de nivel */
+  .chip {
+    cursor: pointer;
+    display: block;
+  }
+  .chip-body {
+    position: relative;
+    display: block;
+    text-align: center;
+    padding: 0.75rem 0.5rem 1.4rem;
+    border-radius: 1rem;
+    border: 2px solid #e0f2fe;
+    background: white;
+    color: #0c4a6e;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  }
+  :global(.dark) .chip-body {
+    background: rgb(255 255 255 / 0.04);
+    border-color: rgb(255 255 255 / 0.1);
+    color: #e2e8f0;
+  }
+  .chip input:checked + .chip-body {
+    border-color: #0284c7;
+    background: #0284c7;
+    color: white;
+  }
+  .chip-ideal {
+    position: absolute;
+    left: 50%;
+    bottom: -0.6rem;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #fcd34d, #fef08a);
+    color: #451a03;
+  }
+  .chip-ideal[hidden] {
+    display: none;
+  }
+  .chip-pop .chip-body {
+    animation: chip-pop 0.35s ease;
+  }
+  @keyframes chip-pop {
+    50% { transform: scale(1.06); }
+  }
+
+  /* Barras */
+  .bar {
+    background: #7dd3fc;
+    transition: width 0.5s ease, background-color 0.3s;
+  }
+  :global(.dark) .bar {
+    background: #64748b;
+  }
+  .bar-row[data-selected] .bar {
+    background: linear-gradient(90deg, #0284c7, #fbbf24);
+  }
+  .bar-row[data-selected] > span:first-child {
+    color: #d97706;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar,
+    .seg > span,
+    .chip-body {
+      transition: none;
+    }
+    .chip-pop .chip-body {
+      animation: none;
+    }
+  }
+</style>
