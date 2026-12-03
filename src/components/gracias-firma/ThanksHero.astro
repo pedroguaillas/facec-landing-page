@@ -1,0 +1,94 @@
+---
+import WhatsappIcon from "../ui/WhatsappIcon.astro";
+import { thanksLinks } from "../../lib/thanks.js";
+---
+
+<!-- Agradecimiento: mismo estilo índigo que SignatureBanner -->
+<section class="relative overflow-hidden pt-14 pb-28 sm:pt-20 sm:pb-32
+  bg-gradient-to-br from-indigo-900 via-indigo-800 to-violet-900
+  dark:bg-gradient-to-br dark:from-[#020b18] dark:via-[#020b18] dark:to-[#071527]">
+
+  <!-- Glow orbs -->
+  <div class="pointer-events-none absolute top-[-120px] left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full"
+    style="background: radial-gradient(circle, rgba(99,102,241,0.22) 0%, rgba(79,70,229,0.10) 50%, transparent 70%);">
+  </div>
+  <div class="pointer-events-none absolute top-1/3 right-[-80px] w-[350px] h-[350px] rounded-full"
+    style="background: radial-gradient(circle, rgba(139,92,246,0.16) 0%, transparent 70%);">
+  </div>
+
+  <!-- Grid lines -->
+  <div class="pointer-events-none absolute inset-0 opacity-[0.07]"
+    style="background-image: linear-gradient(rgba(99,102,241,1) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,1) 1px, transparent 1px); background-size: 60px 60px;">
+  </div>
+
+  <div class="container mx-auto px-5 sm:px-6 xl:px-20 relative z-10">
+    <div class="max-w-2xl mx-auto text-center">
+
+      <div class="reveal reveal-up inline-flex items-center gap-2 bg-white/10 border border-white/20 text-indigo-200 text-xs font-semibold px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest backdrop-blur-sm">
+        <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+        Firma electrónica aprobada
+      </div>
+
+      <h1 class="reveal reveal-up reveal-delay-1 font-extrabold text-white text-3xl sm:text-5xl leading-tight mb-5">
+        ¡Gracias por confiar en FACEC!<br/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-sky-200 to-indigo-300">Tu firma electrónica</span>
+        <span class="whitespace-nowrap"><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-sky-200 to-indigo-300">está lista</span> <span aria-hidden="true">🎉</span></span>
+      </h1>
+
+      <p class="reveal reveal-up reveal-delay-2 text-indigo-200/90 text-lg mb-10">
+        Te llegó un correo de <strong class="text-white">UANATACA</strong> con tu firma. Sigue estos pasos:
+      </p>
+    </div>
+
+    <ol class="max-w-2xl mx-auto grid gap-3 sm:gap-4 text-left">
+      <li class="reveal reveal-up reveal-delay-3 flex items-start gap-4 bg-white/8 border border-white/15 backdrop-blur-sm rounded-2xl p-4 sm:p-5">
+        <span class="flex-shrink-0 w-11 h-11 rounded-xl bg-indigo-400/20 border border-indigo-300/30 flex items-center justify-center text-indigo-200">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </span>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">Paso 1</p>
+          <p class="text-white font-medium leading-snug">
+            Revisa tu correo (también la carpeta de spam) y descarga tu archivo <span class="font-mono text-indigo-200">.p12</span>.
+          </p>
+        </div>
+      </li>
+
+      <li class="reveal reveal-up reveal-delay-4 flex items-start gap-4 bg-white/8 border border-white/15 backdrop-blur-sm rounded-2xl p-4 sm:p-5">
+        <span class="flex-shrink-0 w-11 h-11 rounded-xl bg-indigo-400/20 border border-indigo-300/30 flex items-center justify-center text-indigo-200">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </span>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">Paso 2</p>
+          <p class="text-white font-medium leading-snug">
+            Guarda el archivo y tu clave en un lugar seguro. No los compartas con nadie.
+          </p>
+        </div>
+      </li>
+
+      <li class="reveal reveal-up reveal-delay-5 flex items-start gap-4 bg-white/8 border border-white/15 backdrop-blur-sm rounded-2xl p-4 sm:p-5">
+        <span class="flex-shrink-0 w-11 h-11 rounded-xl bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center text-emerald-300">
+          <WhatsappIcon class="w-6 h-6" />
+        </span>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">Paso 3</p>
+          <p class="text-white font-medium leading-snug">
+            ¿Dudas con la instalación?
+            <a
+              href={thanksLinks.signatureHelp}
+              target="_blank"
+              rel="noopener"
+              data-track="ayuda-whatsapp"
+              class="text-emerald-300 underline underline-offset-4 decoration-emerald-300/50 hover:text-emerald-200"
+            >Escríbenos por WhatsApp</a>.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Bottom fade: empalma con ThanksFacec (sky-50 en light, #071527 en dark) -->
+  <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-24
+    [background:linear-gradient(to_bottom,transparent,theme(colors.sky.50))]
+    dark:[background:linear-gradient(to_bottom,transparent,#071527)]">
+  </div>
+</section>

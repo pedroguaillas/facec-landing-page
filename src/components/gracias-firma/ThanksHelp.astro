@@ -1,0 +1,21 @@
+---
+import WhatsappIcon from "../ui/WhatsappIcon.astro";
+import { thanksLinks } from "../../lib/thanks.js";
+---
+
+<!-- Ayuda con la firma -->
+<section class="px-4 pb-16">
+  <p class="reveal reveal-up max-w-xl mx-auto text-center text-sky-800 dark:text-slate-300">
+    ¿Problemas para instalar tu firma?
+    <a
+      href={thanksLinks.signatureHelp}
+      target="_blank"
+      rel="noopener"
+      data-track="ayuda-whatsapp"
+      class="inline-flex items-center gap-1.5 font-semibold text-emerald-600 dark:text-emerald-400 underline underline-offset-4 decoration-emerald-500/40 hover:text-emerald-700 dark:hover:text-emerald-300"
+    >
+      <WhatsappIcon class="w-4 h-4" />
+      Escríbenos
+    </a>
+  </p>
+</section>

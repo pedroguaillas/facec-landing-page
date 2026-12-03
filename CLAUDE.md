@@ -21,9 +21,16 @@ npm run preview   # Preview production build
 **Pages** (`/src/pages/`) are composed entirely from section components:
 - `index.astro` — main invoicing product landing
 - `firma-electronica.astro` — electronic signature product
-- `carnaval.astro` — limited-time promotional campaign
+- `gracias-firma.astro` — thank-you page sent by WhatsApp when a signature is approved (`noindex`, not linked from anywhere)
 
-**Components** (`/src/components/`) are single-responsibility section components (Hero, Prices, FAQ, CTA, etc.) — one per section. Naming convention: prefixed by product (`Signature*`, `Carnaval*`) or unprefixed for the main invoicing product.
+**Components** (`/src/components/`) are single-responsibility section components (Hero, Prices, FAQ, CTA, etc.) — one per section — grouped in folders:
+- `layout/` — Header, Footer, BackToTop (used by `Layout.astro`)
+- `ui/` — small shared pieces (e.g. `WhatsappIcon`)
+- `home/` — main invoicing page sections (unprefixed)
+- `firma/` — electronic signature sections (`Signature*`)
+- `gracias-firma/` — thank-you page sections (`Thanks*`)
+
+Components are one level deeper than `src/`, so they import from `../../lib/`, `../../assets/`, etc.
 
 **Layout** (`/src/layouts/Layout.astro`) wraps all pages; it injects Header, Footer, global meta tags (Open Graph, Twitter Card), and Spanish `lang="es"`. Pages pass `title` and `description` props.
 
@@ -31,7 +38,7 @@ npm run preview   # Preview production build
 
 **Styling** — utility classes from Tailwind are used directly in `.astro` files. Global base styles and animation classes live in `/src/styles/global.css`.
 
-**Assets** (`/src/assets/`) are imported in components with `import img from '../assets/example.png'` and passed to `<Image>` from `astro:assets` for optimization.
+**Assets** (`/src/assets/`) are imported in components with `import img from '../../assets/example.png'` and passed to `<Image>` from `astro:assets` for optimization.
 
 ## Key Details
 

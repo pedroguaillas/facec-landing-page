@@ -1,3 +1,8 @@
+---
+import { sectionHref } from "../../lib/nav.js";
+const href = (id) => sectionHref(Astro.url.pathname, id);
+---
+
 <footer class="bg-sky-950 text-white">
 
   <!-- Main footer -->
@@ -21,10 +26,10 @@
       <div>
         <h4 class="font-semibold text-sm uppercase tracking-wider text-sky-400 mb-4">Navegación</h4>
         <ul class="space-y-2.5">
-          <li><a href="#precios" class="text-sky-200 hover:text-white text-sm transition-colors">Precios</a></li>
-          <li><a href="#caracteristicas" class="text-sky-200 hover:text-white text-sm transition-colors">Características</a></li>
+          <li><a href={href("precios")} class="text-sky-200 hover:text-white text-sm transition-colors">Precios</a></li>
+          <li><a href={href("caracteristicas")} class="text-sky-200 hover:text-white text-sm transition-colors">Características</a></li>
           <li><a href="/firma-electronica" class="text-sky-200 hover:text-white text-sm transition-colors">Firma Electrónica</a></li>
-          <li><a href="#faq" class="text-sky-200 hover:text-white text-sm transition-colors">Preguntas frecuentes</a></li>
+          <li><a href={href("faq")} class="text-sky-200 hover:text-white text-sm transition-colors">Preguntas frecuentes</a></li>
         </ul>
       </div>
 

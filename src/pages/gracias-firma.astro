@@ -1,0 +1,26 @@
+---
+// Página de agradecimiento que se envía por WhatsApp cuando la firma es aprobada.
+// No debe indexarse (noindex) ni enlazarse desde ninguna otra página del sitio.
+import Layout from "../layouts/Layout.astro";
+import ThanksHero from "../components/gracias-firma/ThanksHero.astro";
+import ThanksFacec from "../components/gracias-firma/ThanksFacec.astro";
+import ThanksWeb from "../components/gracias-firma/ThanksWeb.astro";
+import ThanksHelp from "../components/gracias-firma/ThanksHelp.astro";
+---
+
+<Layout
+    title="Tu firma electrónica está lista | FACEC"
+    description="Guía rápida para usar tu firma y el siguiente paso: empieza a facturar con FACEC."
+    ogTitle="¡Tu firma electrónica está lista! 🎉"
+    ogImage="/og-image-gracias-firma.png?v=2"
+    ogUrl="https://www.facec.ec/gracias-firma"
+    noindex
+>
+    <ThanksHero />
+    <!-- Fondo compartido: evita costuras de 1px entre secciones con alturas fraccionarias -->
+    <div class="bg-sky-50 dark:bg-[#071527]">
+        <ThanksFacec />
+        <ThanksWeb />
+        <ThanksHelp />
+    </div>
+</Layout>

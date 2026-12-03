@@ -3,7 +3,7 @@
 // Datos: src/data/pricing.js · Lógica compartida con el navegador: src/lib/pricing.js
 // El HTML sale ya calculado con el estado por defecto (25 al mes, nivel 300, sin firma),
 // así la sección es útil aunque el JavaScript no cargue.
-import { pricing, computeState, chartRows, formatMoney, tierLabel, PLAN_IDS } from "../lib/pricing.js";
+import { pricing, computeState, chartRows, formatMoney, tierLabel, PLAN_IDS } from "../../lib/pricing.js";
 
 const DEFAULT_FIRMA = "sin";
 const DEFAULT_CHART_PLAN = "financiero";
@@ -322,7 +322,7 @@ const check =
 </section>
 
 <script>
-  import { pricing, computeState, chartRows, formatMoney, formatUnit } from "../lib/pricing.js";
+  import { pricing, computeState, chartRows, formatMoney, formatUnit } from "../../lib/pricing.js";
 
   const root = document.getElementById("price-calc");
   if (root) initCalculator(root);

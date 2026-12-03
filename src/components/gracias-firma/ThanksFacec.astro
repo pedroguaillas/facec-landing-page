@@ -1,0 +1,72 @@
+---
+import { thanksLinks, lowestPrice } from "../../lib/thanks.js";
+
+const benefits = [
+  { icon: "✅", text: "Facturas autorizadas por el SRI" },
+  { icon: "📱", text: "Desde tu celular, sin instalar nada" },
+  { icon: "💵", text: "Controla cobros, pagos, caja y bancos" },
+];
+---
+
+<!-- Siguiente paso: FACEC. Bloque principal, estilo azul de Banner -->
+<section class="relative px-4 pt-4 pb-12 sm:pb-16">
+  <div class="reveal reveal-scale relative overflow-hidden max-w-3xl mx-auto rounded-3xl px-6 py-10 sm:px-12 sm:py-14 text-center
+    bg-gradient-to-br from-sky-900 via-sky-800 to-cyan-900
+    dark:from-[#0b2a45] dark:via-[#082036] dark:to-[#0a2a3a]
+    border border-sky-700/40 dark:border-white/10 shadow-2xl shadow-sky-900/30">
+
+    <!-- Glow + grid -->
+    <div class="pointer-events-none absolute top-[-160px] left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full"
+      style="background: radial-gradient(circle, rgba(14,165,233,0.25) 0%, rgba(6,182,212,0.08) 50%, transparent 70%);">
+    </div>
+    <div class="pointer-events-none absolute inset-0 opacity-[0.07]"
+      style="background-image: linear-gradient(rgba(14,165,233,1) 1px, transparent 1px), linear-gradient(90deg, rgba(14,165,233,1) 1px, transparent 1px); background-size: 48px 48px;">
+    </div>
+
+    <div class="relative">
+      <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-sky-200 text-xs font-semibold px-4 py-1.5 rounded-full mb-5 uppercase tracking-widest">
+        <span class="w-2 h-2 bg-sky-300 rounded-full animate-pulse"></span>
+        Siguiente paso
+      </div>
+
+      <h2 class="font-extrabold text-white text-3xl sm:text-4xl leading-tight mb-8">
+        Ya tienes tu firma.<br/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-200 to-sky-300">
+          Ahora empieza a facturar.
+        </span>
+      </h2>
+
+      <ul class="grid gap-3 sm:grid-cols-3 text-left mb-9">
+        {benefits.map((b) => (
+          <li class="flex items-center gap-3 sm:flex-col sm:text-center sm:gap-2 bg-white/8 border border-white/15 rounded-2xl px-4 py-3 sm:py-4">
+            <span class="text-xl flex-shrink-0" aria-hidden="true">{b.icon}</span>
+            <span class="text-sky-100 text-sm font-medium leading-snug">{b.text}</span>
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href={thanksLinks.register}
+        target="_blank"
+        rel="noopener"
+        data-track="prueba-gratis"
+        aria-label="Crear cuenta de prueba gratis en FACEC"
+        class="btn-shimmer inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-sky-400 hover:bg-sky-300 text-sky-950 font-bold px-10 py-4 text-lg shadow-lg shadow-sky-500/30 btn-hover transition-all"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        Prueba gratis 1 mes
+      </a>
+
+      <p class="mt-4 text-sm text-sky-200/80">
+        Todas las funciones durante la prueba. Solo necesitas tu RUC.
+      </p>
+
+      <p class="mt-6 pt-6 border-t border-white/10 text-sky-100">
+        Planes desde <strong class="text-white text-lg">{lowestPrice}</strong> al año ·
+        <a href={thanksLinks.prices} class="font-semibold text-sky-300 underline underline-offset-4 decoration-sky-300/50 hover:text-sky-200">
+          Ver precios
+        </a>
+      </p>
+    </div>
+  </div>
+</section>

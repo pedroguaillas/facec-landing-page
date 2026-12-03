@@ -1,0 +1,28 @@
+---
+import WhatsappIcon from "../ui/WhatsappIcon.astro";
+import { thanksLinks } from "../../lib/thanks.js";
+---
+
+<!-- Diseño de páginas web: bloque secundario y discreto -->
+<section class="px-4 pb-10">
+  <div class="reveal reveal-up max-w-xl mx-auto bg-white dark:bg-white/5 border border-sky-100 dark:border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-5 shadow-sm dark:shadow-none">
+    <div class="flex-1">
+      <h2 class="text-lg font-bold text-sky-950 dark:text-white mb-1">
+        ¿Tu negocio aún no tiene página web?
+      </h2>
+      <p class="text-sm text-sky-700 dark:text-slate-400 leading-relaxed">
+        También diseñamos páginas web para que tus clientes te encuentren.
+      </p>
+    </div>
+    <a
+      href={thanksLinks.quoteWeb}
+      target="_blank"
+      rel="noopener"
+      data-track="cotizar-web"
+      class="inline-flex items-center justify-center gap-2 flex-shrink-0 rounded-full border border-sky-600 dark:border-sky-400/50 text-sky-700 dark:text-sky-300 font-semibold px-6 py-3 text-sm hover:bg-sky-50 dark:hover:bg-white/8 btn-hover transition-all"
+    >
+      <WhatsappIcon class="w-4 h-4" />
+      Cotizar mi página
+    </a>
+  </div>
+</section>
