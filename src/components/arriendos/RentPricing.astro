@@ -1,0 +1,51 @@
+---
+// Precio contado en inquilinos. Todo sale de src/data/pricing.js vía lib/arriendos.js.
+import SectionHeading from "../ui/SectionHeading.astro";
+import { rentTiers, rentPricing, rentLinks } from "../../lib/arriendos.js";
+---
+
+<section id="precio-arriendos" class="relative bg-white dark:bg-[#020b18] py-16 lg:py-24 overflow-hidden">
+  <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-sky-200 dark:bg-sky-500 opacity-25 dark:opacity-5 rounded-full blur-3xl"></div>
+
+  <div class="container mx-auto px-6 relative z-10">
+    <SectionHeading eyebrow="Precio" size="md" subtitleWidth="2xl" class="mb-10 max-w-2xl mx-auto">
+      ¿Tienes hasta {rentPricing.firstTenants} inquilinos?
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-cyan-500">Factúrales todo el año por {rentPricing.firstPriceText}.</span>
+      <Fragment slot="subtitle">{rentPricing.perMonthText} por todos tus arriendos.</Fragment>
+    </SectionHeading>
+
+    <div class="reveal reveal-up max-w-2xl mx-auto rounded-3xl bg-white dark:bg-white/5 border border-sky-100 dark:border-white/10 shadow-lg dark:shadow-none overflow-hidden">
+      <table class="w-full text-left tabular-nums">
+        <caption class="px-5 sm:px-6 pt-5 pb-3 text-left text-sm font-semibold text-sky-900 dark:text-white">
+          {rentPricing.planName} · precio anual con IVA incluido
+        </caption>
+        <thead class="bg-sky-50 dark:bg-white/5 text-xs sm:text-sm text-sky-700 dark:text-slate-400">
+          <tr>
+            <th scope="col" class="py-3 pl-5 sm:pl-6 pr-2 font-semibold">Inquilinos</th>
+            <th scope="col" class="py-3 px-2 font-semibold">Comprobantes al año</th>
+            <th scope="col" class="py-3 pl-2 pr-5 sm:pr-6 font-semibold text-right">Precio al año</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-sky-100 dark:divide-white/10 text-sky-950 dark:text-slate-200">
+          {rentTiers.map((t, i) => (
+            <tr class={i === 0 ? "bg-amber-50/60 dark:bg-amber-300/5" : ""}>
+              <th scope="row" class="py-4 pl-5 sm:pl-6 pr-2 font-bold whitespace-nowrap">Hasta {t.tenants}</th>
+              <td class="py-4 px-2">{t.receipts}</td>
+              <td class="py-4 pl-2 pr-5 sm:pr-6 text-right text-xl font-extrabold text-sky-700 dark:text-sky-300">{t.priceText}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="px-5 sm:px-6 py-4 text-xs text-sky-700/80 dark:text-slate-500 border-t border-sky-100 dark:border-white/10">
+        Calculado con 12 facturas al año por inquilino. Las facturas recurrentes están incluidas en el {rentPricing.planName}.
+      </p>
+    </div>
+
+    <p class="text-center mt-8">
+      <a href={rentLinks.prices} class="inline-flex items-center gap-1.5 font-semibold text-sky-700 dark:text-sky-300 underline underline-offset-4 decoration-sky-300 hover:text-sky-900 dark:hover:text-sky-200">
+        Ver todos los planes
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      </a>
+    </p>
+  </div>
+</section>

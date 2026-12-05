@@ -1,0 +1,83 @@
+---
+// Encabezado centrado de sección: etiqueta + título (H2) + subtítulo.
+//   eyebrow:      texto de la etiqueta (opcional)
+//   eyebrowStyle: pill (píldora, por defecto) · text (texto pequeño de color)
+//   tone:         sky (fondo claro) · indigo (páginas de firma) · dark (fondo oscuro)
+//   size:         lg (text-4xl → 5xl) · md (text-3xl → 4xl)
+//   subtitleWidth: ancho máximo del subtítulo
+//   class:        margen inferior del bloque (por defecto mb-14)
+// Slots: título (por defecto, admite <span> con degradado y <br/>),
+//        "icon" (ícono dentro de la píldora), "subtitle".
+interface Props {
+  eyebrow?: string;
+  eyebrowStyle?: "pill" | "text";
+  tone?: "sky" | "indigo" | "dark";
+  size?: "lg" | "md";
+  subtitleWidth?: "md" | "xl" | "2xl";
+  dot?: boolean;
+  class?: string;
+}
+
+const {
+  eyebrow,
+  eyebrowStyle = "pill",
+  tone = "sky",
+  size = "lg",
+  subtitleWidth = "xl",
+  dot = false,
+  class: className = "mb-14",
+} = Astro.props;
+
+const tones = {
+  sky: {
+    pill: "bg-sky-100 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/20 text-sky-700 dark:text-sky-400 tracking-wide",
+    text: "text-sky-600 dark:text-sky-400",
+    dot: "bg-sky-400",
+    title: "text-sky-900 dark:text-white",
+    titleGap: "mb-4",
+    subtitle: "text-sky-700 dark:text-slate-400 text-lg",
+  },
+  indigo: {
+    pill: "bg-indigo-100 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-400 tracking-widest",
+    text: "text-indigo-600 dark:text-indigo-400",
+    dot: "bg-indigo-400",
+    title: "text-indigo-900 dark:text-white",
+    titleGap: "mb-3",
+    subtitle: "text-indigo-700 dark:text-slate-400",
+  },
+  dark: {
+    pill: "bg-white/10 text-sky-200 border border-white/10 tracking-wide",
+    text: "text-sky-300",
+    dot: "bg-sky-300",
+    title: "text-white",
+    titleGap: "mb-3",
+    subtitle: "text-sky-300 dark:text-sky-400 text-lg",
+  },
+}[tone];
+
+const sizes = { lg: "text-4xl lg:text-5xl", md: "text-3xl sm:text-4xl" };
+const widths = { md: "max-w-md", xl: "max-w-xl", "2xl": "max-w-2xl" };
+const hasSubtitle = Astro.slots.has("subtitle");
+const hasIcon = Astro.slots.has("icon");
+---
+
+<div class:list={["text-center", className]}>
+  {eyebrow && eyebrowStyle === "pill" && (
+    <span class:list={["reveal reveal-up inline-flex items-center gap-2 text-xs font-semibold px-4 py-1.5 rounded-full mb-4 uppercase", tones.pill]}>
+      {dot && <span class:list={["w-2 h-2 rounded-full", tones.dot]}></span>}
+      {hasIcon && <slot name="icon" />}
+      {eyebrow}
+    </span>
+  )}
+  {eyebrow && eyebrowStyle === "text" && (
+    <p class:list={["reveal reveal-up text-sm font-semibold mb-3", tones.text]}>{eyebrow}</p>
+  )}
+  <h2 class:list={["reveal reveal-up reveal-delay-1 font-extrabold", sizes[size], tones.title, hasSubtitle && tones.titleGap]}>
+    <slot />
+  </h2>
+  {hasSubtitle && (
+    <p class:list={["reveal reveal-up reveal-delay-2 mx-auto", tones.subtitle, widths[subtitleWidth]]}>
+      <slot name="subtitle" />
+    </p>
+  )}
+</div>

@@ -1,0 +1,26 @@
+---
+// Etiqueta con punto pulsante de las portadas (sobre fondo oscuro).
+//   tone: color del texto (sky | indigo) · dot: color del punto
+//   reveal: animación de entrada (desactivar si ya va dentro de un bloque animado)
+//   class: margen/retraso (por defecto mb-6)
+interface Props {
+  tone?: "sky" | "indigo";
+  dot?: "sky" | "indigo" | "emerald";
+  reveal?: boolean;
+  class?: string;
+}
+const { tone = "sky", dot = tone, reveal = true, class: className = "mb-6" } = Astro.props;
+
+const text = { sky: "text-sky-200", indigo: "text-indigo-200" }[tone];
+const dots = { sky: "bg-sky-300", indigo: "bg-indigo-300", emerald: "bg-emerald-400" }[dot];
+---
+
+<div class:list={[
+  reveal && "reveal reveal-up",
+  "inline-flex items-center gap-2 bg-white/10 border border-white/20 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest backdrop-blur-sm",
+  text,
+  className,
+]}>
+  <span class:list={["w-2 h-2 rounded-full animate-pulse", dots]}></span>
+  <slot />
+</div>

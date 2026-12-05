@@ -1,0 +1,136 @@
+---
+import Layout from "../layouts/Layout.astro";
+import LegalPage from "../components/legal/LegalPage.astro";
+import { legal } from "../lib/legal.js";
+
+const toc = [
+  { id: "responsable", label: "Responsable" },
+  { id: "datos", label: "Qué datos tratamos" },
+  { id: "finalidad", label: "Para qué los usamos" },
+  { id: "base", label: "Base legal" },
+  { id: "compartir", label: "Con quién los compartimos" },
+  { id: "clientes", label: "Datos de tus clientes" },
+  { id: "conservacion", label: "Cuánto tiempo los guardamos" },
+  { id: "seguridad", label: "Seguridad" },
+  { id: "derechos", label: "Tus derechos" },
+  { id: "cookies", label: "Cookies y almacenamiento" },
+  { id: "cambios", label: "Cambios a esta política" },
+];
+---
+
+<Layout
+  title="Política de privacidad | FACEC"
+  description="Cómo FACEC trata los datos personales de quienes usan su sistema de facturación electrónica y compran firmas electrónicas en Ecuador."
+  ogUrl="https://www.facec.ec/privacidad"
+  schema="none"
+>
+  <LegalPage
+    title="Política de privacidad"
+    intro="Explicamos qué datos personales tratamos cuando usas el sitio, la aplicación de facturación o compras una firma electrónica, para qué los usamos y cómo ejercer tus derechos según la Ley Orgánica de Protección de Datos Personales del Ecuador."
+    toc={toc}
+  >
+    <section id="responsable">
+      <h2>1. Responsable del tratamiento</h2>
+      <p>
+        El responsable de tus datos es <strong>{legal.razonSocial ?? legal.brand}</strong>{legal.ruc && <>, RUC {legal.ruc}</>}{legal.direccion && <>, con domicilio en {legal.direccion}</>}, que opera el sitio {legal.site} y la aplicación {legal.app} bajo la marca {legal.brand}.
+      </p>
+      <p>
+        Para cualquier asunto sobre tus datos escríbenos a <a href={legal.mailto}>{legal.email}</a> o al {legal.phone}.
+      </p>
+    </section>
+
+    <section id="datos">
+      <h2>2. Qué datos tratamos</h2>
+      <ul>
+        <li><strong>Datos de registro:</strong> RUC, razón social y nombre comercial (que se completan desde el SRI), correo electrónico, la contraseña de tu cuenta y, si decides darlo, tu teléfono (es opcional).</li>
+        <li><strong>Datos de facturación:</strong> la información que ingresas para emitir comprobantes, como clientes, proveedores, productos, montos e impuestos, y la que registras de cobros, pagos, cajas y bancos.</li>
+        <li><strong>Firma electrónica para facturar:</strong> el archivo de firma (.p12 o .pfx) y su clave, que usamos solo para firmar tus comprobantes antes de enviarlos al SRI.</li>
+        <li><strong>Compra de firma electrónica:</strong> los datos de identificación y documentos que exige la entidad de certificación para emitir tu certificado.</li>
+        <li><strong>Comunicaciones:</strong> los mensajes que nos envías por WhatsApp, correo o teléfono.</li>
+      </ul>
+      <p>
+        El sitio web no tiene formularios: solo recibimos los datos que nos envías por los canales de contacto o al usar la aplicación.
+      </p>
+    </section>
+
+    <section id="finalidad">
+      <h2>3. Para qué los usamos</h2>
+      <ul>
+        <li>Crear y administrar tu cuenta y prestarte el servicio contratado.</li>
+        <li>Generar, firmar y enviar tus comprobantes electrónicos al SRI para su autorización, y enviarlos por correo a tus clientes.</li>
+        <li>Tramitar la emisión de tu firma electrónica.</li>
+        <li>Darte soporte, avisarte sobre tu plan (por ejemplo, su vencimiento) y responder tus consultas.</li>
+        <li>Facturarte nuestros servicios y cumplir nuestras obligaciones legales y tributarias.</li>
+      </ul>
+      <p><strong>No vendemos ni alquilamos tus datos.</strong></p>
+    </section>
+
+    <section id="base">
+      <h2>4. Base legal</h2>
+      <p>
+        Tratamos tus datos porque son necesarios para cumplir el contrato de servicio que aceptas al registrarte o comprar una firma, para cumplir obligaciones legales (en especial las tributarias) y, cuando corresponda, con tu consentimiento, que puedes retirar en cualquier momento.
+      </p>
+    </section>
+
+    <section id="compartir">
+      <h2>5. Con quién los compartimos</h2>
+      <ul>
+        <li><strong>Servicio de Rentas Internas (SRI):</strong> recibe los comprobantes que emites, porque así lo exige la facturación electrónica.</li>
+        <li><strong>Tus clientes:</strong> reciben por correo los comprobantes que les emites.</li>
+        <li><strong>Entidad de certificación:</strong> cuando compras una firma, enviamos tus datos y documentos a {legal.certifier}, entidad acreditada que emite el certificado.</li>
+        <li><strong>Proveedores de tecnología:</strong> servicios de alojamiento y correo que necesitamos para operar, con acceso limitado a lo necesario.</li>
+        <li><strong>Autoridades:</strong> cuando una ley o una orden judicial nos lo exija.</li>
+      </ul>
+    </section>
+
+    <section id="clientes">
+      <h2>6. Datos de tus clientes y proveedores</h2>
+      <p>
+        Los datos de tus clientes y proveedores que ingresas en FACEC son tuyos: tú eres el responsable de ellos y nosotros los tratamos por tu cuenta, solo para prestarte el servicio. Debes contar con la base legal para registrarlos, que en la facturación electrónica es la obligación tributaria de emitir comprobantes.
+      </p>
+    </section>
+
+    <section id="conservacion">
+      <h2>7. Cuánto tiempo los guardamos</h2>
+      <p>
+        Conservamos tus datos mientras tu cuenta esté activa. Los comprobantes electrónicos y la información contable se guardan por el plazo que exige la normativa tributaria del Ecuador, aunque tu plan haya vencido, para que puedas consultarlos y descargarlos. Cumplidos esos plazos, los eliminamos o anonimizamos.
+      </p>
+    </section>
+
+    <section id="seguridad">
+      <h2>8. Seguridad</h2>
+      <p>
+        El sitio y la aplicación funcionan solo con conexiones cifradas (HTTPS). El acceso a tu información está limitado a las personas que lo necesitan para prestarte el servicio o darte soporte. Te pedimos mantener en reserva tu contraseña y la clave de tu firma electrónica.
+      </p>
+    </section>
+
+    <section id="derechos">
+      <h2>9. Tus derechos</h2>
+      <p>Según la Ley Orgánica de Protección de Datos Personales, tienes derecho a:</p>
+      <ul>
+        <li>Acceder a tus datos y saber cómo los tratamos.</li>
+        <li>Rectificarlos y actualizarlos.</li>
+        <li>Pedir su eliminación, salvo los que debemos conservar por ley.</li>
+        <li>Oponerte a su tratamiento o pedir que se suspenda.</li>
+        <li>Recibirlos en un formato que puedas llevar a otro servicio (portabilidad).</li>
+      </ul>
+      <p>
+        Para ejercerlos escribe a <a href={legal.mailto}>{legal.email}</a> desde el correo de tu cuenta, indicando qué derecho quieres ejercer. Si no estás conforme con nuestra respuesta, puedes acudir a la Superintendencia de Protección de Datos Personales.
+      </p>
+    </section>
+
+    <section id="cookies">
+      <h2>10. Cookies y almacenamiento en el navegador</h2>
+      <p>
+        El sitio {legal.site} no usa cookies de publicidad ni de analítica. Solo guarda en tu navegador si prefieres el tema claro u oscuro. La aplicación usa el almacenamiento necesario para mantener tu sesión iniciada.
+      </p>
+    </section>
+
+    <section id="cambios">
+      <h2>11. Cambios a esta política</h2>
+      <p>
+        Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha de actualización. Si el cambio es importante, te avisaremos por correo o dentro de la aplicación.
+      </p>
+    </section>
+  </LegalPage>
+</Layout>

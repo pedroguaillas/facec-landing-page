@@ -1,0 +1,29 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+const steps = [
+  "Registras a tu inquilino y el valor del arriendo.",
+  "Eliges el día y la hora de cada mes.",
+  "FACEC emite la factura, la autoriza en el SRI y se la envía por correo. Tú no haces nada más.",
+];
+---
+
+<section class="bg-white dark:bg-[#020b18] py-16 lg:py-24">
+  <div class="container mx-auto px-6">
+    <SectionHeading eyebrow="Cómo funciona" eyebrowStyle="text" size="md" class="mb-12">
+      Configura la factura de arriendo en 3 pasos
+    </SectionHeading>
+
+    <ol class="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto">
+      {steps.map((s, i) => (
+        <li class={`reveal reveal-up reveal-delay-${i + 1} relative flex md:flex-col gap-4 md:gap-5`}>
+          <span class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-sky-400 to-sky-600 text-white text-xl font-extrabold flex items-center justify-center shadow-lg shadow-sky-500/25" aria-hidden="true">
+            {i + 1}
+          </span>
+          <p class="text-sky-900 dark:text-slate-200 text-lg leading-snug pt-2.5 md:pt-0">
+            <span class="sr-only">Paso {i + 1}: </span>{s}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+import CtaCard from "../ui/CtaCard.astro";
+import Button from "../ui/Button.astro";
+import { rentLinks } from "../../lib/arriendos.js";
+---
+
+<!-- Cierre: mismo bloque azul que gracias-firma/ThanksFacec -->
+<section class="bg-white dark:bg-[#020b18] px-4 pb-16 sm:pb-24">
+  <CtaCard>
+    <h2 class="font-extrabold text-white text-3xl sm:text-4xl leading-tight mb-8">
+      Configura tus arriendos hoy
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-200 to-sky-300">
+        y olvídate del resto del año.
+      </span>
+    </h2>
+
+    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+      <Button href={rentLinks.register} external shimmer icon="bolt" size="md">
+        Prueba gratis 1 mes
+      </Button>
+      <Button href={rentLinks.whatsapp} external variant="glass" icon="whatsapp" iconClass="text-emerald-300" size="md">
+        WhatsApp
+      </Button>
+    </div>
+
+    <p class="mt-5 text-sm text-sky-200/80">
+      Todas las funciones durante la prueba. Solo necesitas tu RUC.
+    </p>
+  </CtaCard>
+</section>

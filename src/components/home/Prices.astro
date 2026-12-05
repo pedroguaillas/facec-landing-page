@@ -1,4 +1,6 @@
 ---
+import { whatsappUrl } from "../../lib/links.js";
+import SectionHeading from "../ui/SectionHeading.astro";
 // Calculadora de precios (solo planes anuales, IVA incluido).
 // Datos: src/data/pricing.js · Lógica compartida con el navegador: src/lib/pricing.js
 // El HTML sale ya calculado con el estado por defecto (25 al mes, nivel 300, sin firma),
@@ -22,18 +24,10 @@ const check =
   <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 bg-cyan-200 dark:bg-cyan-500 opacity-25 dark:opacity-5 rounded-full blur-3xl"></div>
 
   <div class="container mx-auto px-6 relative z-10">
-    <!-- Header -->
-    <div class="text-center mb-12">
-      <span class="reveal reveal-up inline-flex items-center gap-2 bg-sky-100 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">
-        Planes y precios
-      </span>
-      <h2 class="reveal reveal-up reveal-delay-1 text-4xl lg:text-5xl font-extrabold text-sky-900 dark:text-white mb-4">
-        ¿Cuánto te cuesta <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-cyan-500">facturar?</span>
-      </h2>
-      <p class="reveal reveal-up reveal-delay-2 text-sky-700 dark:text-slate-400 text-lg max-w-xl mx-auto">
-        Mueve la barra y descubre tu plan ideal y cuánto pagas por cada comprobante.
-      </p>
-    </div>
+    <SectionHeading eyebrow="Planes y precios" class="mb-12">
+      ¿Cuánto te cuesta <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-cyan-500">facturar?</span>
+      <Fragment slot="subtitle">Mueve la barra y descubre tu plan ideal y cuánto pagas por cada comprobante.</Fragment>
+    </SectionHeading>
 
     <div id="price-calc" data-default-firma={DEFAULT_FIRMA} data-default-chart={DEFAULT_CHART_PLAN}>
       <!-- 1–3. Controles -->
@@ -195,7 +189,7 @@ const check =
                   href={pricing.registerUrl}
                   target="_blank"
                   class={`text-center rounded-full py-3 px-5 font-bold text-sm btn-hover ${
-                    c.featured ? "bg-amber-300 text-amber-950 hover:bg-amber-200" : "bg-sky-600 text-white hover:bg-sky-700"
+                    c.featured ? "bg-amber-300 text-amber-950 hover:bg-amber-200" : "bg-sky-700 text-white hover:bg-sky-800"
                   }`}
                 >
                   Prueba gratis 1 mes
@@ -313,7 +307,7 @@ const check =
     </p>
     <p class="text-center text-sky-600 dark:text-slate-400 text-sm mt-3">
       ¿Tienes dudas sobre qué plan elegir?
-      <a href={`https://wa.me/${pricing.whatsapp}`} class="font-semibold underline underline-offset-2 hover:text-sky-800 dark:hover:text-sky-300 transition-colors">
+      <a href={whatsappUrl()} class="font-semibold underline underline-offset-2 hover:text-sky-800 dark:hover:text-sky-300 transition-colors">
         Contáctanos por WhatsApp
       </a>
       y te ayudamos.

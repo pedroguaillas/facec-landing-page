@@ -2,6 +2,7 @@
 // (estado inicial sin JavaScript) y en el script del navegador, para que ambos
 // calculen exactamente lo mismo.
 import { pricing } from "../data/pricing.js";
+import { whatsappUrl } from "./links.js";
 
 export { pricing };
 
@@ -32,6 +33,11 @@ export function recommendTier(monthly) {
   const idx = pricing.tiers.findIndex((t) => t.limit !== null && annual <= t.limit);
   return idx === -1 ? pricing.tiers.length - 1 : idx;
 }
+
+/** Precio anual más bajo de todos los planes (sin firma incluida), p. ej. "$20". */
+export const lowestPrice = formatMoney(
+  Math.min(...pricing.tiers.flatMap((t) => PLAN_IDS.map((plan) => t.prices[plan].sin))),
+);
 
 export const priceOf = (tierIdx, plan, firma) => pricing.tiers[tierIdx].prices[plan][firma];
 
@@ -74,7 +80,7 @@ function waLink(plan, tierIdx, firma) {
   const msg = `Hola, quiero el ${pricing.plans[plan].name} de ${qty} ${firma === "con" ? "con firma" : "sin firma"} (${formatMoney(
     priceOf(tierIdx, plan, firma)
   )})`;
-  return `https://wa.me/${pricing.whatsapp}?text=${encodeURIComponent(msg)}`;
+  return whatsappUrl(msg);
 }
 
 /** Barras del gráfico: costo por comprobante a capacidad completa de cada nivel con límite. */

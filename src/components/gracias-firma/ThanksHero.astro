@@ -1,33 +1,19 @@
 ---
 import WhatsappIcon from "../ui/WhatsappIcon.astro";
+import HeroBackdrop from "../ui/HeroBackdrop.astro";
+import HeroBadge from "../ui/HeroBadge.astro";
 import { thanksLinks } from "../../lib/thanks.js";
 ---
 
 <!-- Agradecimiento: mismo estilo índigo que SignatureBanner -->
-<section class="relative overflow-hidden pt-14 pb-28 sm:pt-20 sm:pb-32
-  bg-gradient-to-br from-indigo-900 via-indigo-800 to-violet-900
-  dark:bg-gradient-to-br dark:from-[#020b18] dark:via-[#020b18] dark:to-[#071527]">
-
-  <!-- Glow orbs -->
-  <div class="pointer-events-none absolute top-[-120px] left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full"
-    style="background: radial-gradient(circle, rgba(99,102,241,0.22) 0%, rgba(79,70,229,0.10) 50%, transparent 70%);">
-  </div>
-  <div class="pointer-events-none absolute top-1/3 right-[-80px] w-[350px] h-[350px] rounded-full"
-    style="background: radial-gradient(circle, rgba(139,92,246,0.16) 0%, transparent 70%);">
-  </div>
-
-  <!-- Grid lines -->
-  <div class="pointer-events-none absolute inset-0 opacity-[0.07]"
-    style="background-image: linear-gradient(rgba(99,102,241,1) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,1) 1px, transparent 1px); background-size: 60px 60px;">
-  </div>
+<section class="relative overflow-hidden pt-14 pb-28 sm:pt-20 sm:pb-32">
+  <!-- Empalma abajo con ThanksFacec (sky-50 en light, #071527 en dark) -->
+  <HeroBackdrop tone="indigo" mainOrb={600} sideOrb={false} fade="sky" />
 
   <div class="container mx-auto px-5 sm:px-6 xl:px-20 relative z-10">
     <div class="max-w-2xl mx-auto text-center">
 
-      <div class="reveal reveal-up inline-flex items-center gap-2 bg-white/10 border border-white/20 text-indigo-200 text-xs font-semibold px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest backdrop-blur-sm">
-        <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
-        Firma electrónica aprobada
-      </div>
+      <HeroBadge tone="indigo" dot="emerald">Firma electrónica aprobada</HeroBadge>
 
       <h1 class="reveal reveal-up reveal-delay-1 font-extrabold text-white text-3xl sm:text-5xl leading-tight mb-5">
         ¡Gracias por confiar en FACEC!<br/>
@@ -86,9 +72,4 @@ import { thanksLinks } from "../../lib/thanks.js";
     </ol>
   </div>
 
-  <!-- Bottom fade: empalma con ThanksFacec (sky-50 en light, #071527 en dark) -->
-  <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-24
-    [background:linear-gradient(to_bottom,transparent,theme(colors.sky.50))]
-    dark:[background:linear-gradient(to_bottom,transparent,#071527)]">
-  </div>
 </section>

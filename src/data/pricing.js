@@ -49,6 +49,7 @@ export const pricing = {
       featuresIntro: null,
       features: [
         "Todos los comprobantes electrónicos: facturas, notas de crédito, retenciones, guías de remisión, liquidaciones de compra, reembolsos, proformas y notas de venta",
+        "Facturas recurrentes automáticas (arriendos, pensiones, mantenimiento)",
         "Carga masiva desde Excel",
         "Impresoras térmicas",
         "Envío automático por email",

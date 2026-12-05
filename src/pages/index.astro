@@ -10,15 +10,18 @@ import Recurring from "../components/home/Recurring.astro";
 import Statistics from "../components/home/Statistics.astro";
 import Testimonials from "../components/home/Testimonials.astro";
 import Layout from "../layouts/Layout.astro";
+import JsonLd from "../components/ui/JsonLd.astro";
+import { homeFaqs } from "../data/faqs.js";
+import { faqPageJsonLd } from "../lib/seo.js";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout
   title="FACEC | Facturación electrónica y finanzas para tu negocio"
   description="Emite comprobantes electrónicos autorizados por el SRI, automatiza facturas recurrentes y controla cobros, pagos, cajas y bancos. Prueba gratis 1 mes."
 >
+  <JsonLd slot="head" data={faqPageJsonLd(homeFaqs)} />
+
   <Banner />
   <Finance />
   <Recurring />

@@ -1,0 +1,38 @@
+---
+// Landing para arrendadores: facturas recurrentes de arriendos.
+// Se comparte por mensaje privado y debe indexarse en Google (sin noindex, incluida en el sitemap).
+import Layout from "../layouts/Layout.astro";
+import RentHero from "../components/arriendos/RentHero.astro";
+import RentProblems from "../components/arriendos/RentProblems.astro";
+import RentSteps from "../components/arriendos/RentSteps.astro";
+import RentBenefits from "../components/arriendos/RentBenefits.astro";
+import RentPricing from "../components/arriendos/RentPricing.astro";
+import RentSignature from "../components/arriendos/RentSignature.astro";
+import RentFaq from "../components/arriendos/RentFaq.astro";
+import RentCta from "../components/arriendos/RentCta.astro";
+import JsonLd from "../components/ui/JsonLd.astro";
+import { rentFaqs } from "../lib/arriendos.js";
+import { faqPageJsonLd } from "../lib/seo.js";
+import { lowestPrice } from "../lib/pricing.js";
+
+---
+
+<Layout
+  title="Facturación de arriendos en Ecuador | Facturas automáticas cada mes | FACEC"
+  description={`Factura tus arriendos una sola vez y FACEC los emite cada mes, autorizados por el SRI y enviados a tu inquilino. Desde ${lowestPrice} al año. Prueba gratis 1 mes.`}
+  ogTitle="Factura tus arriendos una sola vez 🏠"
+  ogDescription={`FACEC emite la factura de cada inquilino cada mes, autorizada por el SRI. Desde ${lowestPrice} al año.`}
+  ogImage="/og-image-arriendos.png?v=1"
+  ogUrl="https://www.facec.ec/arriendos"
+>
+  <JsonLd slot="head" data={faqPageJsonLd(rentFaqs)} />
+
+  <RentHero />
+  <RentProblems />
+  <RentSteps />
+  <RentBenefits />
+  <RentPricing />
+  <RentSignature />
+  <RentFaq />
+  <RentCta />
+</Layout>

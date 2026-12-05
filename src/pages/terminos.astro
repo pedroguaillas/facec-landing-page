@@ -1,0 +1,128 @@
+---
+import Layout from "../layouts/Layout.astro";
+import LegalPage from "../components/legal/LegalPage.astro";
+import { legal } from "../lib/legal.js";
+
+const toc = [
+  { id: "aceptacion", label: "Aceptación" },
+  { id: "servicio", label: "El servicio" },
+  { id: "cuenta", label: "Tu cuenta" },
+  { id: "prueba", label: "Prueba gratis" },
+  { id: "planes", label: "Planes, pagos y devoluciones" },
+  { id: "responsabilidades", label: "Tus responsabilidades" },
+  { id: "firma", label: "Firma electrónica" },
+  { id: "disponibilidad", label: "Disponibilidad" },
+  { id: "limitacion", label: "Limitación de responsabilidad" },
+  { id: "propiedad", label: "Propiedad intelectual" },
+  { id: "suspension", label: "Suspensión y terminación" },
+  { id: "ley", label: "Ley aplicable" },
+];
+---
+
+<Layout
+  title="Términos y condiciones | FACEC"
+  description="Condiciones de uso del sistema de facturación electrónica FACEC y del servicio de firmas electrónicas en Ecuador."
+  ogUrl="https://www.facec.ec/terminos"
+  schema="none"
+>
+  <LegalPage
+    title="Términos y condiciones"
+    intro="Estas condiciones regulan el uso del sitio, de la aplicación de facturación electrónica FACEC y del servicio de firmas electrónicas. Léelas antes de registrarte o comprar."
+    toc={toc}
+  >
+    <section id="aceptacion">
+      <h2>1. Aceptación</h2>
+      <p>
+        Al crear una cuenta, usar la aplicación {legal.app} o comprar una firma electrónica aceptas estos términos y nuestra <a href="/privacidad">política de privacidad</a>. El servicio lo presta <strong>{legal.razonSocial ?? legal.brand}</strong>{legal.ruc && <>, RUC {legal.ruc}</>}{legal.direccion && <>, con domicilio en {legal.direccion}</>}.
+      </p>
+    </section>
+
+    <section id="servicio">
+      <h2>2. El servicio</h2>
+      <p>
+        FACEC es un sistema web para emitir comprobantes electrónicos autorizados por el SRI (facturas, retenciones, notas de crédito y otros) y para llevar cobros, pagos, cajas y bancos. No requiere instalación: se usa desde el navegador.
+      </p>
+      <p>
+        FACEC es una herramienta: no presta asesoría tributaria, contable ni legal.
+      </p>
+    </section>
+
+    <section id="cuenta">
+      <h2>3. Tu cuenta</h2>
+      <ul>
+        <li>Te registras con tu RUC y un correo electrónico. La información que entregues debe ser verdadera y estar actualizada.</li>
+        <li>Eres responsable de lo que se haga con tu cuenta. Mantén tu contraseña en reserva y avísanos si sospechas un acceso no autorizado.</li>
+      </ul>
+    </section>
+
+    <section id="prueba">
+      <h2>4. Prueba gratis</h2>
+      <p>
+        Al confirmar tu correo tienes un mes de prueba gratis con todas las funciones. Hay una prueba por RUC. Al terminar, para seguir emitiendo comprobantes necesitas contratar un plan.
+      </p>
+    </section>
+
+    <section id="planes">
+      <h2>5. Planes, pagos y devoluciones</h2>
+      <ul>
+        <li>Los planes se contratan por un año e incluyen un número de comprobantes según el plan elegido. Los precios vigentes están en la <a href="/#precios">sección de precios</a> y se expresan en dólares de los Estados Unidos.</li>
+        <li>Cuando el plan vence no puedes emitir nuevos comprobantes hasta renovarlo, pero sigues pudiendo consultar y descargar tus PDF y XML.</li>
+        <li>Los precios pueden cambiar; un cambio no afecta a un plan ya pagado mientras esté vigente.</li>
+        <li><strong>Devoluciones:</strong> si no podemos prestarte el servicio que pagaste, sea el plan de facturación o la firma electrónica, te devolvemos el dinero. Para solicitarlo escríbenos a <a href={legal.mailto}>{legal.email}</a>.</li>
+      </ul>
+    </section>
+
+    <section id="responsabilidades">
+      <h2>6. Tus responsabilidades</h2>
+      <ul>
+        <li>La información de los comprobantes que emites (clientes, valores, impuestos) y el cumplimiento de tus obligaciones tributarias son tu responsabilidad.</li>
+        <li>Debes tener una firma electrónica vigente y mantener su clave en reserva.</li>
+        <li>No puedes usar el servicio para fines ilícitos, para emitir comprobantes falsos ni para intentar acceder a datos de otros usuarios.</li>
+      </ul>
+    </section>
+
+    <section id="firma">
+      <h2>7. Firma electrónica</h2>
+      <ul>
+        <li>Los certificados los emite {legal.certifier}, entidad de certificación acreditada en el Ecuador. FACEC gestiona la solicitud y te acompaña en el proceso.</li>
+        <li>La emisión depende de que entregues los requisitos completos y de la validación de la entidad de certificación. Los tiempos de entrega que publicamos son estimados. Si no podemos emitirla, aplica lo indicado en <a href="#planes">devoluciones</a>.</li>
+        <li>La firma es personal e intransferible. Su uso, y la custodia del archivo y de su clave, son responsabilidad del titular.</li>
+      </ul>
+    </section>
+
+    <section id="disponibilidad">
+      <h2>8. Disponibilidad</h2>
+      <p>
+        Trabajamos para que el servicio esté disponible todo el tiempo, pero puede haber interrupciones por mantenimiento o fallas técnicas. La autorización de comprobantes depende de los sistemas del SRI, que no controlamos: si el SRI no está disponible, la autorización puede demorar.
+      </p>
+    </section>
+
+    <section id="limitacion">
+      <h2>9. Limitación de responsabilidad</h2>
+      <p>
+        En la medida que lo permita la ley, FACEC no responde por daños indirectos, multas o sanciones que resulten de información incorrecta ingresada por el usuario, del uso indebido de su cuenta o firma, ni de interrupciones de servicios de terceros como el SRI.
+      </p>
+    </section>
+
+    <section id="propiedad">
+      <h2>10. Propiedad intelectual</h2>
+      <p>
+        El software, la marca FACEC, el diseño y los contenidos del sitio son de {legal.razonSocial ?? legal.brand}. Tus datos y comprobantes son tuyos.
+      </p>
+    </section>
+
+    <section id="suspension">
+      <h2>11. Suspensión y terminación</h2>
+      <p>
+        Puedes dejar de usar el servicio cuando quieras. Podemos suspender o cerrar una cuenta que incumpla estos términos. En ambos casos conservamos tus comprobantes por los plazos que exige la ley, como explica la <a href="/privacidad#conservacion">política de privacidad</a>.
+      </p>
+    </section>
+
+    <section id="ley">
+      <h2>12. Ley aplicable y contacto</h2>
+      <p>
+        Estos términos se rigen por las leyes de la República del Ecuador. Si los cambiamos, publicaremos la nueva versión aquí con su fecha. Para cualquier consulta escríbenos a <a href={legal.mailto}>{legal.email}</a> o al {legal.phone}.
+      </p>
+    </section>
+  </LegalPage>
+</Layout>

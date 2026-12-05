@@ -1,5 +1,6 @@
 ---
 import { sectionHref, registerHref } from "../../lib/nav.js";
+import { appUrl } from "../../lib/links.js";
 const href = (id) => sectionHref(Astro.url.pathname, id);
 ---
 
@@ -48,10 +49,9 @@ const href = (id) => sectionHref(Astro.url.pathname, id);
       </button>
 
       <a
-        href="https://app.facec.ec"
+        href={appUrl}
         target="_blank"
-        aria-label="Ir al inicio de sesión de la aplicación FACEC"
-        class="hidden sm:inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold px-5 py-2 rounded-full shadow-md shadow-sky-200/50 dark:shadow-sky-900/30 btn-hover transition-all"
+        class="hidden sm:inline-flex items-center gap-2 bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold px-5 py-2 rounded-full shadow-md shadow-sky-200/50 dark:shadow-sky-900/30 btn-hover transition-all"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
         Iniciar sesión
@@ -123,9 +123,9 @@ const href = (id) => sectionHref(Astro.url.pathname, id);
       Prueba gratis 1 mes
     </a>
     <a
-      href="https://app.facec.ec"
+      href={appUrl}
       target="_blank"
-      class="flex items-center justify-center gap-2 w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 rounded-2xl shadow-md transition-all"
+      class="flex items-center justify-center gap-2 w-full bg-sky-700 hover:bg-sky-800 text-white font-semibold py-3 rounded-2xl shadow-md transition-all"
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
       Iniciar sesión

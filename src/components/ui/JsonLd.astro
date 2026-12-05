@@ -1,0 +1,9 @@
+---
+// <script type="application/ld+json"> con los datos dados.
+interface Props {
+  data: object;
+}
+const { data } = Astro.props;
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(data)} />

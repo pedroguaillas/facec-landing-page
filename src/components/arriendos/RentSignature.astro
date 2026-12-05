@@ -1,0 +1,24 @@
+---
+import Button from "../ui/Button.astro";
+import { rentLinks } from "../../lib/arriendos.js";
+---
+
+<!-- Firma electrónica: tono índigo, como la página /firma-electronica -->
+<section class="bg-sky-50 dark:bg-[#071527] px-4 py-12 sm:py-16">
+  <div class="reveal reveal-up max-w-3xl mx-auto rounded-3xl px-6 py-8 sm:px-10 sm:py-10
+    bg-gradient-to-br from-indigo-900 via-indigo-800 to-violet-900
+    dark:from-[#14123a] dark:via-[#110f30] dark:to-[#1a1240]
+    border border-indigo-700/40 dark:border-white/10 shadow-xl shadow-indigo-900/20
+    flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+    <span class="flex-shrink-0 w-14 h-14 rounded-2xl bg-indigo-400/20 border border-indigo-300/30 flex items-center justify-center text-indigo-200">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
+    </span>
+    <div class="flex-1">
+      <h2 class="text-2xl font-extrabold text-white mb-1">¿Todavía no tienes firma electrónica?</h2>
+      <p class="text-indigo-200">Para facturar necesitas firma electrónica. Te la entregamos rápido.</p>
+    </div>
+    <Button href={rentLinks.signature} variant="light" tone="indigo" size="sm" class="w-full sm:w-auto whitespace-nowrap">
+      Obtener mi firma
+    </Button>
+  </div>
+</section>

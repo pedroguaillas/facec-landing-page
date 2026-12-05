@@ -1,0 +1,27 @@
+---
+// Acordeón con <details>: funciona sin JavaScript.
+// Las mismas preguntas van en el JSON-LD FAQPage de src/pages/arriendos.astro.
+import { rentFaqs } from "../../lib/arriendos.js";
+---
+
+<section id="faq" class="bg-white dark:bg-[#020b18] py-16 lg:py-24 px-4">
+  <div class="container mx-auto max-w-2xl">
+    <h2 class="reveal reveal-up text-2xl md:text-4xl md:leading-tight font-bold text-sky-800 dark:text-white mb-8 lg:mb-10">
+      Preguntas frecuentes sobre facturar arriendos
+    </h2>
+
+    <div class="divide-y divide-sky-100 dark:divide-white/10 border-y border-sky-100 dark:border-white/10">
+      {rentFaqs.map((f, i) => (
+        <details class={`reveal reveal-up reveal-delay-${(i % 3) + 1} group`} open={i === 0}>
+          <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <h3 class="md:text-lg font-semibold text-sky-800 dark:text-white">{f.q}</h3>
+            <svg class="shrink-0 size-5 text-sky-500 dark:text-sky-400 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </summary>
+          <p class="pb-5 -mt-1 text-sky-700 dark:text-slate-400 leading-relaxed">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+// Texto con fecha relativa al mes actual (ver src/lib/dates.js).
+// Sale calculado al compilar y se actualiza en el navegador con la fecha del visitante.
+// Astro deja un espacio después del componente: incluye en `tpl` la puntuación que va pegada a la fecha.
+import { fillDate } from "../../lib/dates.js";
+
+interface Props {
+  tpl: string;
+  offset?: number;
+  class?: string;
+}
+const { tpl, offset = 0, class: className } = Astro.props;
+---
+
+<span class={className} data-date-tpl={tpl} data-date-offset={offset}>{fillDate(tpl, offset)}</span>
+
+<script>
+  import "../../scripts/live-dates.js";
+</script>

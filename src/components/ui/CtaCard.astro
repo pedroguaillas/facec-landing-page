@@ -1,0 +1,26 @@
+---
+// Tarjeta azul de cierre (CTA) con luz y cuadrícula de fondo.
+// Se usa en gracias-firma/ThanksFacec y arriendos/RentCta.
+interface Props {
+  class?: string;
+}
+const { class: className = "max-w-3xl" } = Astro.props;
+---
+
+<div class:list={[
+  "reveal reveal-scale relative overflow-hidden mx-auto rounded-3xl px-6 py-10 sm:px-12 sm:py-14 text-center",
+  "bg-gradient-to-br from-sky-900 via-sky-800 to-cyan-900 dark:from-[#0b2a45] dark:via-[#082036] dark:to-[#0a2a3a]",
+  "border border-sky-700/40 dark:border-white/10 shadow-2xl shadow-sky-900/30",
+  className,
+]}>
+  <div class="pointer-events-none absolute top-[-160px] left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full"
+    style="background: radial-gradient(circle, rgba(14,165,233,0.25) 0%, rgba(6,182,212,0.08) 50%, transparent 70%);">
+  </div>
+  <div class="pointer-events-none absolute inset-0 opacity-[0.07]"
+    style="background-image: linear-gradient(rgba(14,165,233,1) 1px, transparent 1px), linear-gradient(90deg, rgba(14,165,233,1) 1px, transparent 1px); background-size: 48px 48px;">
+  </div>
+
+  <div class="relative">
+    <slot />
+  </div>
+</div>

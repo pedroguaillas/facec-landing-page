@@ -1,32 +1,5 @@
 ---
-const linkClass = "font-bold text-sky-700 dark:text-sky-400 underline underline-offset-2";
-
-const faqs = [
-  {
-    q: "¿Cómo empiezo a usar FACEC?",
-    a: `Crea tu cuenta <a href="https://app.facec.ec/register" class="${linkClass}" target="_blank">aquí</a> con tu RUC y tu correo. Confirma el correo y tendrás 1 mes de prueba gratis con todas las funciones. Hay una prueba por RUC.`,
-  },
-  {
-    q: "¿Qué necesito para emitir comprobantes electrónicos?",
-    a: `Tu firma electrónica en archivo .p12 o .pfx. Si aún no la tienes, puedes <a href="/firma-electronica" class="${linkClass}">obtenerla con nosotros</a>.`,
-  },
-  {
-    q: "¿En qué tiempo me habilitan?",
-    a: "El tiempo es inmediato: una vez establecido el plan y enviados los requisitos, se te habilita el usuario para empezar a facturar.",
-  },
-  {
-    q: "¿Puedo llevar cobros, pagos y caja en FACEC?",
-    a: "Sí. Registra ventas y compras a crédito, anticipos, abonos, cajas y cuentas bancarias. El panel “Salud de tu negocio” te muestra el dinero proyectado a 30 días, la cartera vencida y el IVA que debes reservar para el SRI.",
-  },
-  {
-    q: "¿Qué pasa si mi plan vence?",
-    a: "No podrás emitir nuevos comprobantes hasta renovarlo, pero sigues consultando y descargando tus PDF y XML, y puedes registrar cobros y pagos de lo que ya tienes a crédito.",
-  },
-  {
-    q: "¿Hay combos firma electrónica + facturación?",
-    a: "Sí, existen combos con descuentos. Contáctanos y te asesoramos según las necesidades de tu negocio.",
-  },
-];
+import { homeFaqs as faqs } from "../../data/faqs.js";
 ---
 
 <section id="faq" class="bg-white dark:bg-[#020b18] py-14 px-4">

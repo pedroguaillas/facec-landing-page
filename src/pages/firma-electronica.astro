@@ -1,5 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import JsonLd from "../components/ui/JsonLd.astro";
+import { signatureFaqs } from "../data/faqs.js";
+import { signatureFrom } from "../data/sign-prices.js";
+import { faqPageJsonLd } from "../lib/seo.js";
 import SignaturePrices from "../components/firma/SignaturePrices.astro";
 import SignatureRequeriments from "../components/firma/SignatureRequeriments.astro";
 import SignatureFaq from "../components/firma/SignatureFaq.astro";
@@ -9,10 +13,13 @@ import SignatureBanner from "../components/firma/SignatureBanner.astro";
 ---
 
 <Layout
-    title="Firma Electrónica en Ecuador | Precios desde $7.77 - Entrega Rápida"
-    description="Compra tu firma electrónica válida para el SRI, facturación y trámites legales en Ecuador. Precios desde $7.77. Entrega en minutos y soporte por WhatsApp."
+    title={`Firma Electrónica en Ecuador | Precios desde ${signatureFrom} - Entrega Rápida`}
+    description={`Compra tu firma electrónica válida para el SRI, facturación y trámites legales en Ecuador. Precios desde ${signatureFrom}. Entrega en minutos y soporte por WhatsApp.`}
     ogImage="/og-image-firma.png?v=1"
+    schema="signature"
 >
+    <JsonLd slot="head" data={faqPageJsonLd(signatureFaqs)} />
+
     <SignatureBanner />
     <SignaturePrices />
     <SignatureRequeriments />

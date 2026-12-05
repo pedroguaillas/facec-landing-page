@@ -46,6 +46,19 @@ html {
 .reveal-delay-6 { transition-delay: 0.6s; }
 .reveal-delay-7 { transition-delay: 0.7s; }
 
+/* ===== Texto con degradado animado (títulos de portada) ===== */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient {
+  background-size: 200% auto;
+  animation: gradient-shift 4s ease infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient { animation: none; }
+}
+
 /* ===== Micro-interactions: Cards ===== */
 .card-hover {
   transition: transform 0.3s ease, box-shadow 0.3s ease;

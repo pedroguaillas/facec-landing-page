@@ -1,0 +1,103 @@
+---
+// Botón-enlace tipo píldora de las portadas y bloques de cierre.
+//   variant: primary (relleno claro, CTA principal) · solid (relleno oscuro)
+//            glass (translúcido, sobre fondos oscuros) · light (blanco)
+//   tone:    sky | indigo (paleta de facturación o de firma electrónica)
+//   size:    lg (px-10) · md (px-8) · base (px-8, más bajo, texto normal) · sm (px-7, más bajo)
+//   icon:    ícono antes del texto · iconAfter: ícono después del texto
+//   shimmer: destello navideño (solo para "Prueba gratis 1 mes")
+//   external: abre en otra pestaña (target=_blank + rel=noopener)
+// Cualquier otro atributo (aria-label, data-*) pasa al <a>.
+import WhatsappIcon from "./WhatsappIcon.astro";
+
+type Icon = "bolt" | "whatsapp" | "chevron-down" | "arrow-right";
+
+interface Props {
+  href: string;
+  variant?: "primary" | "solid" | "glass" | "light";
+  tone?: "sky" | "indigo";
+  size?: "lg" | "md" | "base" | "sm";
+  icon?: Icon;
+  iconAfter?: Icon;
+  iconClass?: string;
+  shimmer?: boolean;
+  external?: boolean;
+  class?: string;
+  [attr: string]: unknown;
+}
+
+const {
+  href,
+  variant = "primary",
+  tone = "sky",
+  size = "lg",
+  icon,
+  iconAfter,
+  iconClass,
+  shimmer = false,
+  external = false,
+  class: className,
+  ...attrs
+} = Astro.props;
+
+const variants = {
+  primary: {
+    sky: "bg-sky-400 hover:bg-sky-300 text-sky-950 font-bold shadow-lg shadow-sky-500/30",
+    indigo: "bg-indigo-400 hover:bg-indigo-300 text-indigo-950 font-bold shadow-lg shadow-indigo-500/30",
+  },
+  solid: {
+    sky: "bg-sky-700 hover:bg-sky-800 text-white font-bold shadow-lg shadow-sky-500/30",
+    indigo: "bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-lg shadow-indigo-500/30",
+  },
+  glass: {
+    sky: "bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/20 backdrop-blur-sm",
+    indigo: "bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/20 backdrop-blur-sm",
+  },
+  light: {
+    sky: "bg-white hover:bg-sky-50 text-sky-700 font-bold shadow-md",
+    indigo: "bg-white hover:bg-indigo-50 text-indigo-900 font-bold shadow-lg",
+  },
+};
+
+const sizes = {
+  lg: "px-10 py-4 text-lg",
+  md: "px-8 py-4 text-lg",
+  base: "px-8 py-3",
+  sm: "px-7 py-3.5",
+};
+
+const iconSize = size === "sm" ? "w-4 h-4" : "w-5 h-5";
+const paths: Record<Exclude<Icon, "whatsapp">, string> = {
+  bolt: "M13 10V3L4 14h7v7l9-11h-7z",
+  "chevron-down": "M19 9l-7 7-7-7",
+  "arrow-right": "M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3",
+};
+---
+
+<a
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener" : undefined}
+  class:list={[
+    "inline-flex items-center justify-center gap-2 rounded-full btn-hover transition-all",
+    variants[variant][tone],
+    sizes[size],
+    shimmer && "btn-shimmer",
+    className,
+  ]}
+  {...attrs}
+>
+  {icon === "whatsapp" && <WhatsappIcon class:list={[iconSize, iconClass]} />}
+  {icon && icon !== "whatsapp" && (
+    <svg class:list={[iconSize, iconClass]} fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d={paths[icon]} />
+    </svg>
+  )}
+  <slot />
+  {iconAfter === "whatsapp" && <WhatsappIcon class:list={["w-4 h-4", iconClass]} />}
+  {iconAfter && iconAfter !== "whatsapp" && (
+    <svg class:list={["w-4 h-4", iconClass]} fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d={paths[iconAfter]} />
+    </svg>
+  )}
+</a>

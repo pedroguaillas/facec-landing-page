@@ -64,19 +64,19 @@ const capabilities = [
           Sin hojas de Excel aparte.
         </p>
 
-        <dl class="reveal reveal-up reveal-delay-3 space-y-6 max-w-xl">
+        <ul class="reveal reveal-up reveal-delay-3 space-y-6 max-w-xl">
           {capabilities.map((c) => (
-            <div class="flex gap-4">
+            <li class="flex gap-4">
               <svg class="w-5 h-5 mt-1 flex-shrink-0 text-sky-500 dark:text-sky-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
               <div>
-                <dt class="font-bold text-sky-950 dark:text-white">{c.title}</dt>
-                <dd class="text-sky-800/80 dark:text-slate-400 text-sm leading-relaxed mt-1">{c.desc}</dd>
+                <h3 class="font-bold text-sky-950 dark:text-white">{c.title}</h3>
+                <p class="text-sky-800/80 dark:text-slate-400 text-sm leading-relaxed mt-1">{c.desc}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
 
       <!-- Panel de ejemplo -->

@@ -1,0 +1,132 @@
+---
+// Fondo decorativo de las portadas: degradado, orbes de luz, cuadrícula,
+// viñeta y partículas opcionales, y el degradado inferior que empalma con la
+// sección siguiente. Va como primer hijo de un <section class="relative overflow-hidden">;
+// el contenido de la portada debe llevar "relative z-10".
+//   tone:       sky (facturación) · indigo (firma electrónica)
+//   mainOrb:    tamaño en px del orbe superior
+//   sideOrb:    orbe inferior izquierdo
+//   vignette / particles: efectos de la portada principal
+//   fade:       color con el que empalma abajo (none = sin degradado)
+//   fadeHeight: alto del degradado inferior
+interface Props {
+  tone?: "sky" | "indigo";
+  mainOrb?: number;
+  sideOrb?: boolean;
+  vignette?: boolean;
+  particles?: boolean;
+  fade?: "sky" | "indigo" | "none";
+  fadeHeight?: "md" | "lg";
+}
+
+const {
+  tone = "sky",
+  mainOrb = 700,
+  sideOrb = true,
+  vignette = false,
+  particles = false,
+  fade = tone,
+  fadeHeight = "md",
+} = Astro.props;
+
+const t = {
+  sky: {
+    bg: "bg-gradient-to-br from-sky-900 via-sky-800 to-cyan-900",
+    main: "rgba(14,165,233,0.20) 0%, rgba(6,182,212,0.08) 50%",
+    side: "rgba(99,102,241,0.18)",
+    right: "rgba(6,182,212,0.14)",
+    grid: "rgba(14,165,233,1)",
+  },
+  indigo: {
+    bg: "bg-gradient-to-br from-indigo-900 via-indigo-800 to-violet-900",
+    main: "rgba(99,102,241,0.22) 0%, rgba(79,70,229,0.10) 50%",
+    side: "rgba(14,165,233,0.18)",
+    right: "rgba(139,92,246,0.16)",
+    grid: "rgba(99,102,241,1)",
+  },
+}[tone];
+
+// Clases completas (Tailwind solo genera las que encuentra escritas tal cual).
+const fades = {
+  sky: "[background:linear-gradient(to_bottom,transparent,theme(colors.sky.50))]",
+  indigo: "[background:linear-gradient(to_bottom,transparent,#eef2ff)]",
+};
+const heights = { md: "h-24", lg: "h-32" };
+---
+
+<div class:list={["pointer-events-none absolute inset-0 dark:bg-gradient-to-br dark:from-[#020b18] dark:via-[#020b18] dark:to-[#071527]", t.bg]}></div>
+
+<!-- Glow orbs -->
+<div class="pointer-events-none absolute top-[-120px] left-1/2 -translate-x-1/2 rounded-full"
+  style={`width:${mainOrb}px;height:${mainOrb}px;background: radial-gradient(circle, ${t.main}, transparent 70%);`}>
+</div>
+{sideOrb && (
+  <div class="pointer-events-none absolute bottom-0 left-[-100px] w-[400px] h-[400px] rounded-full"
+    style={`background: radial-gradient(circle, ${t.side} 0%, transparent 70%);`}>
+  </div>
+)}
+<div class="pointer-events-none absolute top-1/3 right-[-80px] w-[350px] h-[350px] rounded-full"
+  style={`background: radial-gradient(circle, ${t.right} 0%, transparent 70%);`}>
+</div>
+
+<!-- Grid lines -->
+<div class="pointer-events-none absolute inset-0 opacity-[0.07]"
+  style={`background-image: linear-gradient(${t.grid} 1px, transparent 1px), linear-gradient(90deg, ${t.grid} 1px, transparent 1px); background-size: 60px 60px;`}>
+</div>
+
+{vignette && (
+  <div class="pointer-events-none absolute inset-0"
+    style="background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.35) 100%);">
+  </div>
+)}
+
+{particles && (
+  <div class:list={["pointer-events-none absolute inset-0 overflow-hidden", `particles-${tone}`]}>
+    <div class="particle particle-1"></div>
+    <div class="particle particle-2"></div>
+    <div class="particle particle-3"></div>
+    <div class="particle particle-4"></div>
+    <div class="particle particle-5"></div>
+  </div>
+)}
+
+{fade !== "none" && (
+  <div class:list={[
+    "pointer-events-none absolute bottom-0 left-0 right-0 z-[1] dark:[background:linear-gradient(to_bottom,transparent,#071527)]",
+    fades[fade],
+    heights[fadeHeight],
+  ]}></div>
+)}
+
+<style>
+  .particle {
+    position: absolute;
+    border-radius: 9999px;
+    animation: float linear infinite;
+  }
+  .particle-1 { width: 3px; height: 3px; left: 15%; top: 20%; animation-duration: 8s; animation-delay: 0s; }
+  .particle-2 { width: 2px; height: 2px; left: 75%; top: 35%; animation-duration: 12s; animation-delay: 2s; }
+  .particle-3 { width: 4px; height: 4px; left: 55%; top: 70%; animation-duration: 10s; animation-delay: 4s; }
+  .particle-4 { width: 2px; height: 2px; left: 30%; top: 60%; animation-duration: 14s; animation-delay: 1s; }
+  .particle-5 { width: 3px; height: 3px; left: 85%; top: 15%; animation-duration: 9s; animation-delay: 3s; }
+
+  .particles-sky .particle { background: rgba(14, 165, 233, 0.6); }
+  .particles-sky .particle-2 { background: rgba(6, 182, 212, 0.7); }
+  .particles-sky .particle-4 { background: rgba(99, 102, 241, 0.8); }
+  .particles-sky .particle-5 { background: rgba(6, 182, 212, 0.6); }
+
+  .particles-indigo .particle { background: rgba(99, 102, 241, 0.6); }
+  .particles-indigo .particle-2 { background: rgba(14, 165, 233, 0.7); }
+  .particles-indigo .particle-4 { background: rgba(139, 92, 246, 0.8); }
+
+  @keyframes float {
+    0%   { transform: translateY(0px) translateX(0px); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-120px) translateX(30px); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .particle { animation: none; opacity: 0; }
+  }
+</style>

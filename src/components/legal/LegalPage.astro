@@ -1,0 +1,58 @@
+---
+// Plantilla de texto legal (/terminos, /privacidad): título, fecha e índice de secciones.
+// Cada sección del contenido es <section id="..."><h2>…</h2>…</section>.
+import { legal } from "../../lib/legal.js";
+
+interface Props {
+  title: string;
+  intro: string;
+  toc: { id: string; label: string }[];
+}
+const { title, intro, toc } = Astro.props;
+---
+
+<section class="bg-sky-950 dark:bg-[#020b18] pt-16 pb-12 px-4">
+  <div class="container mx-auto max-w-3xl">
+    <p class="text-sm font-semibold uppercase tracking-wider text-sky-400 mb-3">Legal</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight mb-4">{title}</h1>
+    <p class="text-sky-200/80 leading-relaxed">{intro}</p>
+    <p class="mt-4 text-sm text-sky-300/70">Última actualización: {legal.updated}</p>
+  </div>
+</section>
+
+<div class="bg-white dark:bg-[#071527] px-4 py-12 sm:py-16">
+  <div class="container mx-auto max-w-3xl">
+    <nav aria-label="Contenido" class="mb-10 rounded-2xl border border-sky-100 dark:border-white/10 bg-sky-50/60 dark:bg-white/[0.03] p-5 sm:p-6">
+      <p class="font-bold text-sky-950 dark:text-white mb-3">Contenido</p>
+      <ol class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 list-decimal list-inside text-sm text-sky-800 dark:text-slate-300">
+        {toc.map((t) => (
+          <li><a href={`#${t.id}`} class="hover:text-sky-600 dark:hover:text-sky-400 underline-offset-2 hover:underline">{t.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <article class="legal-text">
+      <slot />
+    </article>
+  </div>
+</div>
+
+<style>
+  .legal-text :global(section) { scroll-margin-top: 6rem; }
+  .legal-text :global(section + section) { margin-top: 2.5rem; }
+  .legal-text :global(h2) { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--color-sky-950); }
+  .legal-text :global(p),
+  .legal-text :global(li) { line-height: 1.75; color: var(--color-sky-900); }
+  .legal-text :global(p + p),
+  .legal-text :global(p + ul),
+  .legal-text :global(ul + p) { margin-top: 0.75rem; }
+  .legal-text :global(ul) { list-style: disc; padding-left: 1.25rem; }
+  .legal-text :global(li + li) { margin-top: 0.375rem; }
+  .legal-text :global(strong) { color: var(--color-sky-950); font-weight: 600; }
+  .legal-text :global(a) { color: var(--color-sky-700); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  :global(.dark) .legal-text :global(h2),
+  :global(.dark) .legal-text :global(strong) { color: white; }
+  :global(.dark) .legal-text :global(p),
+  :global(.dark) .legal-text :global(li) { color: var(--color-slate-300); }
+  :global(.dark) .legal-text :global(a) { color: var(--color-sky-400); }
+</style>
